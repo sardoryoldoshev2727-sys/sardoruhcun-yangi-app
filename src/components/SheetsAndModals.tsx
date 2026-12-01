@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ART } from '../data/assets';
 import { AnimatePresence, motion } from 'motion/react';
+import { PinPad } from './AppLock';
 import {
   BookmarkCheck,
   Check,
@@ -894,57 +895,19 @@ export const SheetsAndModals: React.FC = () => {
               className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-6 border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
-              <div className="text-center">
-                <span className="w-12 h-12 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] inline-flex items-center justify-center">
-                  {pinSavedDone ? (
-                    <Check className="w-[18px] h-[18px] text-[var(--success)]" strokeWidth={1.75} />
-                  ) : (
-                    <Lock className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                  )}
-                </span>
-                <h3 className="text-lg font-semibold text-[var(--text-primary)] mt-2">
-                  {pinSavedDone
+              <PinPad
+                title={
+                  pinSavedDone
                     ? t.pinSavedInline
                     : sheet.changeMode
                       ? t.pinTitleChange
-                      : t.pinTitleOrder}
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)] mt-1">
-                  {sheet.changeMode ? t.pinSubChange : t.pinSubOrder}
-                </p>
-              </div>
-
-              <div className="flex justify-center gap-4 my-6">
-                {[0, 1, 2, 3].map((i) => (
-                  <span
-                    key={i}
-                    className={`w-3.5 h-3.5 rounded-full border-2 transition-colors ${
-                      i < pin.length
-                        ? 'bg-[var(--anor)] border-[var(--anor)]'
-                        : 'border-[var(--border-strong)]'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {keys.map((k, idx) =>
-                  k === '' ? (
-                    <span key={idx} />
-                  ) : (
-                    <button
-                      key={k}
-                      type="button"
-                      disabled={submittingOrder || pinSavedDone}
-                      aria-label={k === 'del' ? t.clearLabel : k}
-                      onClick={() => handleKey(k)}
-                      className="h-14 rounded-[14px] bg-[var(--bg-raised)] hover:border-[var(--border-strong)] border border-[var(--border-hairline)] active:scale-[0.97] text-lg font-semibold text-[var(--text-primary)] flex items-center justify-center transition-transform duration-100"
-                    >
-                      {k === 'del' ? <Delete className="w-[18px] h-[18px]" strokeWidth={1.5} /> : k}
-                    </button>
-                  ),
-                )}
-              </div>
+                      : t.pinTitleOrder
+                }
+                subtitle={sheet.changeMode ? t.pinSubChange : t.pinSubOrder}
+                value={pin}
+                disabled={submittingOrder || pinSavedDone}
+                onKey={handleKey}
+              />
               <p className="text-center text-xs text-[var(--text-muted)] mt-3">
                 {t.pinDemoHint}
               </p>

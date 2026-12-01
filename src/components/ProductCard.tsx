@@ -325,8 +325,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[16px] font-bold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
-                  {formatSom(lineNet)}
+                <div className="num-tall text-[21px] text-[var(--text-primary)] whitespace-nowrap">
+                  {formatSom(lineNet).replace(/\s*so.m$/, '')}
+                  <span className="som">so&apos;m</span>
                 </div>
                 <div className="text-[12px] text-[var(--text-muted)] tabular-nums whitespace-nowrap">
                   {hasPromo ? (

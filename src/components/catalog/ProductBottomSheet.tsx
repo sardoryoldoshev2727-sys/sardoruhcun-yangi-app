@@ -166,8 +166,9 @@ export const ProductBottomSheet: React.FC<ProductBottomSheetProps> = ({
                     {formatSom(product.box)}
                   </div>
                 )}
-                <div className="text-[18px] font-semibold text-[var(--text-primary)] whitespace-nowrap">
-                  {formatSom(effBoxPrice)}
+                <div className="num-tall text-[28px] text-[var(--text-primary)] whitespace-nowrap">
+                  {formatSom(effBoxPrice).replace(/\s*so.m$/, '')}
+                  <span className="som">so&apos;m</span>
                 </div>
               </div>
             </div>

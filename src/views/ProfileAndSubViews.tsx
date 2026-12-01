@@ -27,12 +27,14 @@ import {
   Truck,
   Type,
   Wallet,
+  KeyRound,
 } from 'lucide-react';
 import { LOGO } from '../api';
 import { ProductCard } from '../components/ProductCard';
 import { ProductVisual } from '../components/ProductVisual';
 import { ProfitCalculatorCard } from '../components/ProfitCalculatorCard';
 import { SavingsCard } from '../components/SavingsCard';
+import { APPLOCK_EVENT, AppLockSetup, readAppLock, setAppLock } from '../components/AppLock';
 import { CatalogSkeleton, ListRowsSkeleton, ReportSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
 import { PillButton, TweenSom } from '../components/V4Primitives';
@@ -383,6 +385,8 @@ export const ProfileView: React.FC = () => {
             />
           </span>
         </button>
+
+        <AppLockRow />
 
         <button
           type="button"
@@ -1474,5 +1478,50 @@ export const NotifView: React.FC = () => {
         Muhim xabarlar Telegram&apos;ga ham keladi
       </p>
     </div>
+  );
+};
+
+
+/* Profil → «Kirishda PIN kod» (ilova qulfi) */
+const AppLockRow: React.FC = () => {
+  const [on, setOn] = React.useState<boolean>(() => Boolean(readAppLock()?.enabled));
+  const [setting, setSetting] = React.useState(false);
+  React.useEffect(() => {
+    const f = () => setOn(Boolean(readAppLock()?.enabled));
+    window.addEventListener(APPLOCK_EVENT, f);
+    return () => window.removeEventListener(APPLOCK_EVENT, f);
+  }, []);
+  return (
+    <>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        onClick={() => (on ? setAppLock(null) : setSetting(true))}
+        className="w-full min-h-[56px] flex items-center gap-3 px-4 py-3 text-left hover:bg-[var(--bg-raised)]"
+      >
+        <span className="w-10 h-10 rounded-[10px] bg-[var(--bg-raised)] text-[var(--text-secondary)] flex items-center justify-center flex-none">
+          <KeyRound className="w-[18px] h-[18px]" strokeWidth={1.5} />
+        </span>
+        <div className="flex-1 min-w-0">
+          <div className="font-medium text-sm text-[var(--text-primary)]">Kirishda PIN kod</div>
+          <div className="text-xs text-[var(--text-muted)] truncate">
+            {on ? 'Yoqilgan · 30 daqiqada bir so’raladi' : 'Ilovani begonadan himoyalash'}
+          </div>
+        </div>
+        <span
+          className={`w-11 h-6 rounded-full relative transition-colors duration-150 flex-none ${
+            on ? 'bg-[var(--anor)]' : 'bg-[var(--border-strong)]'
+          }`}
+        >
+          <span
+            className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-[left] duration-150 ${
+              on ? 'left-[22px]' : 'left-0.5'
+            }`}
+          />
+        </span>
+      </button>
+      {setting && <AppLockSetup onDone={() => setSetting(false)} />}
+    </>
   );
 };

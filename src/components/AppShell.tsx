@@ -807,7 +807,7 @@ export const AppShell: React.FC = () => {
                     </span>
 
                     <div className="relative z-10 flex-1 min-w-0 text-left">
-                      <div className="text-[15px] sm:text-base font-semibold text-white leading-tight whitespace-nowrap truncate">
+                      <div className="num-tall text-[21px] text-white whitespace-nowrap truncate">
                         <TweenSom value={discountedTotal} />
                       </div>
                       <div className="text-[11px] text-white/90 leading-tight truncate tabular-nums">

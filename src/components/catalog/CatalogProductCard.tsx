@@ -96,7 +96,7 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
               <div className="text-[10px] font-medium line-through opacity-75 tabular-nums whitespace-nowrap">
                 {formatNumberThin(product.box)}
               </div>
-              <div className="text-[13px] font-bold tabular-nums whitespace-nowrap mt-0.5">
+              <div className="num-tall text-[18px] whitespace-nowrap mt-0.5">
                 {formatNumberThin(effPrice)}
               </div>
               <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-[#FDE047] border border-[#171717]/15 text-[#171717] text-[10px] font-bold tabular-nums">
@@ -128,14 +128,14 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
       {/* Price + add control (outside the photo, Yandex Lavka style) */}
       <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 min-h-[44px]">
         {product.out ? (
-          <div className="text-[18px] font-bold text-[var(--text-muted)] tabular-nums whitespace-nowrap leading-tight">
-            {formatNumberThin(effPrice)}{' '}
-            <span className="text-[12px] font-medium">so&apos;m</span>
+          <div className="num-tall text-[24px] text-[var(--text-muted)] whitespace-nowrap">
+            {formatNumberThin(effPrice)}
+            <span className="som">so&apos;m</span>
           </div>
         ) : (
-          <div className="text-[18px] font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-tight">
-            {formatNumberThin(effPrice)}{' '}
-            <span className="text-[12px] font-medium text-[var(--text-secondary)]">so&apos;m</span>
+          <div className="num-tall text-[24px] text-[var(--text-primary)] whitespace-nowrap">
+            {formatNumberThin(effPrice)}
+            <span className="som">so&apos;m</span>
           </div>
         )}
         <div className="basis-full h-0" />
