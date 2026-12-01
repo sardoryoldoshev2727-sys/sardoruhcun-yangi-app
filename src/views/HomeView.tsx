@@ -317,7 +317,7 @@ export const HomeView: React.FC = () => {
                 className="w-8 h-6 flex items-center justify-center"
               >
                 <span
-                  className={`h-1.5 rounded-full transition-all duration-200 ${
+                  className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
                     active ? 'w-5 bg-[var(--text-primary)]' : 'w-1.5 bg-[var(--border-strong)]'
                   }`}
                 />

@@ -144,7 +144,7 @@ export const CartView: React.FC = () => {
 
             <div className="h-2 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-200 ease-out ${
+                className={`h-full rounded-full transition-[width] duration-200 ease-out ${
                   discountNudge.nextTier ? 'bg-[var(--anor)]' : 'bg-[var(--success)]'
                 }`}
                 style={{ width: `${discountNudge.progressPct}%` }}

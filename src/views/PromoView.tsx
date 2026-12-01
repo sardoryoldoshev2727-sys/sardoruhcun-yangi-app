@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { keyActivate } from '../utils/a11y';
 import { ART } from '../data/assets';
 import { ArrowRight, Check, ChevronRight, Clock, Gift, MessageCircle, Tag } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -145,7 +146,7 @@ export const PromoView: React.FC = () => {
                 const giftUnlocked = hasGift && qty >= giftBuy;
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={keyActivate}
                     key={prod.id}
                     onClick={() => setSheet({ type: 'prod', id: prod.id })}
                     className="v4-card v4-press rounded-[16px] p-4 cursor-pointer flex flex-col justify-between gap-3 overflow-hidden hover:border-[var(--border-strong)] transition-colors"
@@ -355,7 +356,7 @@ export const PromoView: React.FC = () => {
             </div>
             <div className="h-2 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-200 ease-out ${
+                className={`h-full rounded-full transition-[width] duration-200 ease-out ${
                   discountNudge.nextTier ? 'bg-[var(--anor)]' : 'bg-[var(--success)]'
                 }`}
                 style={{ width: `${Math.max(currentSum > 0 ? 6 : 0, ladderFillPct)}%` }}

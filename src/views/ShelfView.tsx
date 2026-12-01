@@ -152,19 +152,19 @@ export const ShelfView: React.FC = () => {
             <div className="h-2.5 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden flex gap-0.5 p-0.5">
               {criticalCount > 0 && (
                 <div
-                  className="h-full rounded-full bg-[var(--error)] transition-all duration-200"
+                  className="h-full rounded-full bg-[var(--error)] transition-[width] duration-200"
                   style={{ width: `${Math.max(8, criticalPct)}%` }}
                 />
               )}
               {lowBucketCount > 0 && (
                 <div
-                  className="h-full rounded-full bg-[var(--warning)] transition-all duration-200"
+                  className="h-full rounded-full bg-[var(--warning)] transition-[width] duration-200"
                   style={{ width: `${Math.max(8, lowPct)}%` }}
                 />
               )}
               {okCount > 0 && (
                 <div
-                  className="h-full rounded-full bg-[var(--success)] transition-all duration-200"
+                  className="h-full rounded-full bg-[var(--success)] transition-[width] duration-200"
                   style={{ width: `${Math.max(8, okPct)}%` }}
                 />
               )}

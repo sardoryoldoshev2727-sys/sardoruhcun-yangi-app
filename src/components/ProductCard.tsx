@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { keyActivate } from '../utils/a11y';
 import { Check, Heart, Minus, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { getProductName } from '../i18n';
@@ -131,7 +132,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     const badge = renderBadge(product, t);
 
     return (
-      <div
+      <div role="button" tabIndex={0} onKeyDown={keyActivate}
         onClick={() => setSheet({ type: 'prod', id: product.id })}
         className={`v4-card h-full rounded-[16px] p-4 flex flex-col cursor-pointer transition-colors duration-150 hover:border-[var(--border-strong)] ${
           product.out ? 'opacity-60' : 'v4-press'
@@ -386,7 +387,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   // catalog 'row' mode
   return (
-    <div
+    <div role="button" tabIndex={0} onKeyDown={keyActivate}
       onClick={() => setSheet({ type: 'prod', id: product.id })}
       className={`v4-card h-full rounded-[16px] p-4 flex items-stretch gap-3 cursor-pointer transition-colors duration-150 hover:border-[var(--border-strong)] ${
         product.out ? 'opacity-60' : 'v4-press'
@@ -559,7 +560,7 @@ export const ShelfRowCard: React.FC<ShelfRowCardProps> = ({ item, product, editM
   const displayName = shortName(getProductName(product, lang));
 
   return (
-    <div
+    <div role="button" tabIndex={0} onKeyDown={keyActivate}
       onClick={() => {
         if (!showNormControls) setSheet({ type: 'prod', id: product.id });
       }}

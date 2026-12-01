@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { keyActivate } from '../utils/a11y';
 import { ART } from '../data/assets';
 import { motion } from 'motion/react';
 import {
@@ -230,7 +231,7 @@ const VerticalOrderTimeline: React.FC<{
                 </div>
                 {isActive && (
                   <div className="text-xs font-medium text-[var(--anor-text)] mt-0.5">
-                    {status === "Yo'lda" ? 'Akmal · ~22 daq' : '...'}
+                    {status === "Yo'lda" ? 'Akmal · ~22 daq' : '…'}
                   </div>
                 )}
               </div>
@@ -308,7 +309,7 @@ export const OrdersView: React.FC = () => {
               const st = statusMeta(heroOrder.status);
               const isPrimaryHero = idx === 0;
               return (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={keyActivate}
                   key={heroOrder.id}
                   onClick={() => openOrderDetail(heroOrder.id)}
                   className={`v4-card v4-press rounded-[16px] p-4 space-y-3 cursor-pointer hover:border-[var(--border-strong)] transition-colors ${
@@ -430,7 +431,7 @@ export const OrdersView: React.FC = () => {
                 const promoPrice = getPromoBoxPrice(product);
                 const curQty = cart[product.id] || 0;
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={keyActivate}
                     key={product.id}
                     onClick={() => setSheet({ type: 'prod', id: product.id })}
                     className="v4-card v4-press snap-start min-w-[208px] flex-none rounded-[16px] p-3 cursor-pointer flex items-center gap-2.5 hover:border-[var(--border-strong)] transition-colors"
@@ -502,7 +503,7 @@ export const OrdersView: React.FC = () => {
               const st = statusMeta(o.status);
               const rating = ratings[o.id];
               return (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={keyActivate}
                   key={o.id}
                   onClick={() => openOrderDetail(o.id)}
                   className="v4-card v4-press rounded-[16px] p-4 cursor-pointer hover:border-[var(--border-strong)] transition-colors duration-150"

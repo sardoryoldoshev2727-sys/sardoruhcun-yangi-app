@@ -826,6 +826,8 @@ export const AppShell: React.FC = () => {
               {operatorBanner && page !== 'chat' && !undoSnackbar && (
                 <motion.div
                   key={operatorBanner.id}
+                  role="status"
+                  aria-live="polite"
                   initial={{ y: 14, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 14, opacity: 0 }}
@@ -882,6 +884,8 @@ export const AppShell: React.FC = () => {
               {undoSnackbar && (
                 <motion.div
                   key={undoSnackbar.id}
+                  role="status"
+                  aria-live="polite"
                   initial={{ y: 16, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 16, opacity: 0 }}
@@ -973,6 +977,8 @@ export const AppShell: React.FC = () => {
               {toast && (
                 <motion.button
                   key={toast.id}
+                  role="status"
+                  aria-live="polite"
                   type="button"
                   initial={{ y: -12, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}

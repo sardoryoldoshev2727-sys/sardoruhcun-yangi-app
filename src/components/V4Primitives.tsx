@@ -285,7 +285,7 @@ export const CoachMarkSpotlight: React.FC<{
     >
       {/* Dim mask with crisp spotlight ring */}
       <div
-        className="fixed rounded-[16px] pointer-events-none transition-all duration-200"
+        className="fixed rounded-[16px] pointer-events-none transition-[left,top,width,height] duration-200"
         style={{
           left: rx,
           top: ry,

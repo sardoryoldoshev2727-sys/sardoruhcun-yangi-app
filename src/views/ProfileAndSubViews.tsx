@@ -365,7 +365,7 @@ export const ProfileView: React.FC = () => {
             }`}
           >
             <span
-              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all duration-150 ${
+              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-[left] duration-150 ${
                 largeText ? 'left-[22px]' : 'left-0.5'
               }`}
             />
@@ -391,7 +391,7 @@ export const ProfileView: React.FC = () => {
             }`}
           >
             <span
-              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all duration-150 ${
+              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-[left] duration-150 ${
                 darkMode ? 'left-[22px]' : 'left-0.5'
               }`}
             />
@@ -1056,7 +1056,7 @@ export const MonthlyReportView: React.FC = () => {
                   <div className="pl-9">
                     <div className="h-1.5 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-all duration-200 ease-out ${
+                        className={`h-full rounded-full transition-[width] duration-200 ease-out ${
                           idx === 0 ? 'bg-[var(--anor)]' : 'bg-[var(--text-muted)]/35'
                         }`}
                         style={{ width: `${sharePct}%` }}

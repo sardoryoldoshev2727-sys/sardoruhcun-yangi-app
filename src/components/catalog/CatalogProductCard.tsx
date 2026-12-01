@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { keyActivate } from '../../utils/a11y';
 import { Minus, Plus } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getProductName } from '../../i18n';
@@ -48,7 +49,7 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
         : null;
 
   return (
-    <article
+    <article role="button" tabIndex={0} onKeyDown={keyActivate}
       onClick={() => setSheet({ type: 'prod', id: product.id })}
       className={`v4-card h-full rounded-[16px] p-2.5 sm:p-3 flex flex-col cursor-pointer transition-colors duration-150 hover:border-[var(--border-strong)] ${
         product.out ? '' : 'v4-press'
@@ -60,6 +61,8 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
           <img
             src={product.photo}
             alt={displayName}
+            width={1000}
+            height={1000}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"

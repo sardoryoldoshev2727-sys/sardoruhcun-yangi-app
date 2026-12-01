@@ -112,6 +112,9 @@ export const ProductBottomSheet: React.FC<ProductBottomSheetProps> = ({
               <img
                 src={product.photo}
                 alt={displayName}
+                width={1000}
+                height={1000}
+                fetchPriority="high"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
