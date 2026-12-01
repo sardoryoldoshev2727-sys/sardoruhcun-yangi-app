@@ -64,50 +64,36 @@ export const ProfileView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Calm hairline loyalty/account card (no gradient, no shadow, no glass/grain) */}
-      <div className="v4-card p-4 sm:p-5 space-y-4">
+      {/* Partner card — one solid brand-coloured card, like a real loyalty card */}
+      <div className="relative overflow-hidden rounded-[20px] bg-[var(--anor)] text-white p-5 space-y-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[var(--text-secondary)]">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">
             {t.loyaltyCardLabel}
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] text-xs font-medium">
-            <Award className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[12px] font-semibold">
+            <Award className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
             <span>{session?.tierName || 'Kumush'}</span>
           </span>
         </div>
 
-        <div className="space-y-1">
-          <div className="text-xs font-normal text-[var(--text-muted)]">
-            {t.monthPurchaseLabel}
+        <div className="min-w-0">
+          <div className="text-[22px] font-bold leading-tight truncate">
+            {shop?.name || "«Baraka» do'koni"}
           </div>
-          <div className="text-[28px] sm:text-[32px] font-semibold leading-none tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-            <TweenSom value={monthTotal} />
+          <div className="mt-1 text-[13px] text-white/80 inline-flex items-center gap-1 max-w-full">
+            <MapPin className="w-3.5 h-3.5 flex-none" strokeWidth={2} aria-hidden="true" />
+            <span className="truncate">{shop?.address || 'Termiz, Alpomish 14'}</span>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-[var(--border-hairline)] flex items-start justify-between gap-2 text-xs">
-          <div className="min-w-0 space-y-1">
-            <div className="font-medium text-[var(--text-primary)] truncate">
-              {shop?.name || "«Baraka» do'koni"}
-            </div>
-            <div className="text-[var(--text-secondary)] inline-flex items-center gap-1 max-w-full">
-              <MapPin className="w-3.5 h-3.5 text-[var(--anor-text)] flex-none" strokeWidth={1.5} />
-              <span className="truncate">{shop?.address || 'Termiz, Alpomish 14'}</span>
-            </div>
-            <div className="text-[var(--text-muted)] truncate">
-              {session?.userName || 'Dilnoza'}
-            </div>
-          </div>
+        <div className="flex items-end justify-between gap-2 text-[13px]">
+          <div className="text-white/80 truncate">{session?.userName || 'Dilnoza'}</div>
           <div className="text-right flex-none tabular-nums">
-            <div className="font-semibold text-[var(--text-primary)]">{session?.ordersCount ?? 14}</div>
-            <div className="text-[var(--text-muted)]">{t.ordersCountLabel}</div>
+            <span className="text-[18px] font-bold">{session?.ordersCount ?? 14}</span>{' '}
+            <span className="text-white/80">{t.ordersCountLabel}</span>
           </div>
         </div>
       </div>
-
-      <p className="text-[11px] text-[var(--text-muted)] px-1">
-        {t.loyaltyInfoNote}
-      </p>
 
       <SavingsCard variant="full" />
 

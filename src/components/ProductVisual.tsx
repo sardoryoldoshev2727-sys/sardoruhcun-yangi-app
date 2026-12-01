@@ -104,7 +104,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   if (size === 'mini') {
     return (
       <div className="relative flex-none w-12 h-14 rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-1 overflow-hidden">
-        {renderBottle('relative z-10 max-w-[90%] max-h-[88%] object-contain', 'relative z-10 w-7 h-10')}
+        {renderBottle('relative z-10 max-w-[96%] max-h-[96%] object-contain', 'relative z-10 w-7 h-10')}
       </div>
     );
   }
@@ -138,12 +138,12 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   // compact 'row'
   return (
     <div
-      className={`relative flex-none w-[88px] h-[96px] rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-1.5 overflow-hidden ${
+      className={`relative flex-none w-[72px] h-[88px] rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-0.5 overflow-hidden ${
         product.out ? 'grayscale opacity-50' : ''
       }`}
     >
       {renderBottle(
-        'relative z-10 max-w-[90%] max-h-[88%] object-contain',
+        'relative z-10 max-w-[96%] max-h-[96%] object-contain',
         'relative z-10 w-11 h-[78px] flex-none',
       )}
     </div>

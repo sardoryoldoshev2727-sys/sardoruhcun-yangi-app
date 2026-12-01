@@ -84,46 +84,11 @@ export const ShelfView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Daily count + cutoff reminder moved cleanly into Javonim */}
-      {!hasCountedToday && sortedShelf.length > 0 && (
-        <section className="v4-card rounded-[16px] p-4 space-y-2.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-[10px] bg-[var(--bg-raised)] text-[var(--text-secondary)] flex items-center justify-center flex-none">
-                <ClipboardCheck className="w-[18px] h-[18px]" strokeWidth={1.5} />
-              </span>
-              <div className="min-w-0">
-                <div className="text-[14px] font-medium text-[var(--text-primary)] leading-snug">
-                  {t.shelfReminderShort}
-                </div>
-                {streakCount > 0 && (
-                  <div className="text-[12px] text-[var(--text-muted)] tabular-nums">
-                    {t.shelfStreakLabel(streakCount)}
-                  </div>
-                )}
-              </div>
-            </div>
-            <span className="px-2.5 py-1 rounded-full bg-[var(--bg-raised)] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-semibold tabular-nums whitespace-nowrap flex-none">
-              {countdown.hh}:{countdown.mm}:{countdown.ss}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
-            <Clock className="w-3.5 h-3.5 flex-none" strokeWidth={1.5} />
-            <span>
-              {countdown.isBeforeCutoff ? t.cutoffShortPrefix : t.cutoffTomorrowShortPrefix}
-            </span>
-          </div>
-        </section>
-      )}
-
       {/* Summary Hero Card — ONE green buy CTA, neutral outline Sanash */}
       <section className="v4-card rounded-[16px] p-4 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <div className="text-[13px] font-medium text-[var(--text-muted)]">
-              {t.myShelfTitle}
-            </div>
-            <h2 className="mt-1 text-[28px] sm:text-[32px] font-semibold text-[var(--text-primary)] leading-none tracking-tight tabular-nums">
+            <h2 className="text-[28px] sm:text-[32px] font-semibold text-[var(--text-primary)] leading-none tracking-tight tabular-nums">
               {totalNeedAll > 0 ? t.shelfHeroNeedTitle(totalNeedAll) : t.shelfHeroZeroTitle}
             </h2>
             <p className="text-[13px] text-[var(--text-secondary)] mt-2 tabular-nums">
@@ -144,6 +109,19 @@ export const ShelfView: React.FC = () => {
             <ClipboardCheck className="w-4 h-4 flex-none" strokeWidth={1.5} />
             <span>{t.shelfCountBtn}</span>
           </PillButton>
+        </div>
+
+        {/* Order cutoff with live countdown (was a separate card) */}
+        <div className="flex items-center justify-between gap-2 rounded-[12px] bg-[var(--bg-raised)] px-3 py-2">
+          <div className="flex items-center gap-1.5 min-w-0 text-[12.5px] font-medium text-[var(--text-secondary)]">
+            <Clock className="w-4 h-4 flex-none" strokeWidth={1.75} />
+            <span className="leading-snug">
+              {countdown.isBeforeCutoff ? t.cutoffShortPrefix : t.cutoffTomorrowShortPrefix}
+            </span>
+          </div>
+          <span className="text-[13px] font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap flex-none">
+            {countdown.hh}:{countdown.mm}:{countdown.ss}
+          </span>
         </div>
 
         {/* Segmented stock bar (red tugayapti / amber kam / green yetarli) */}

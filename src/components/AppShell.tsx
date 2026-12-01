@@ -329,7 +329,7 @@ export const AppShell: React.FC = () => {
         <>
           {headerBackBtn}
           <h1 className="flex-1 text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">{t.notifTitle}</h1>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -345,7 +345,7 @@ export const AppShell: React.FC = () => {
               {t.driverRouteLabel}
             </small>
           </div>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -356,7 +356,7 @@ export const AppShell: React.FC = () => {
           <h1 className="flex-1 text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">
             {t.orderDetailTitle} #{selectedOrderId}
           </h1>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -364,7 +364,7 @@ export const AppShell: React.FC = () => {
       return (
         <>
           <h1 className="flex-1 text-[17px] font-semibold leading-tight text-[var(--text-primary)]">{t.successTitle}</h1>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -383,7 +383,7 @@ export const AppShell: React.FC = () => {
               {t.operatorOnline(shop?.operatorName || 'Madina')}
             </small>
           </div>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -394,7 +394,7 @@ export const AppShell: React.FC = () => {
           <h1 className="flex-1 min-w-0 text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">
             {t.promoHeaderShort}
           </h1>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -442,7 +442,7 @@ export const AppShell: React.FC = () => {
         <>
           {headerBackBtn}
           <h1 className="flex-1 text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">{titles[page]}</h1>
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -458,7 +458,8 @@ export const AppShell: React.FC = () => {
               {products.length} {t.productsInBoxMeta}
             </small>
           </div>
-          {themeToggleBtn}
+          {profileHeaderBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -470,7 +471,7 @@ export const AppShell: React.FC = () => {
             {t.shelfHeaderShort}
           </h1>
           {profileHeaderBtn}
-          {themeToggleBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -481,7 +482,8 @@ export const AppShell: React.FC = () => {
           <h1 className="flex-1 min-w-0 text-[22px] font-semibold leading-tight text-[var(--text-primary)] truncate">
             {t.promoHeaderShort}
           </h1>
-          {themeToggleBtn}
+          {profileHeaderBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }
@@ -499,7 +501,8 @@ export const AppShell: React.FC = () => {
               </small>
             )}
           </div>
-          {themeToggleBtn}
+          {profileHeaderBtn}
+          {desktopOnlyThemeToggleBtn}
         </>
       );
     }

@@ -1,13 +1,12 @@
 import React from 'react';
-import { Calendar, Clock, Lock, Pencil, Plus, Sparkles, Tag, Trash2 } from 'lucide-react';
+import { Calendar, Clock, Pencil, Plus, Tag, Trash2 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
-import { SavingsCard } from '../components/SavingsCard';
 import { CartSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
-import { AnorThreeSeeds, PillButton, TweenSom } from '../components/V4Primitives';
+import { PillButton, TweenSom } from '../components/V4Primitives';
 import { useStore } from '../context/StoreContext';
 import { getDayLabel, getSlotLabel } from '../i18n';
-import { DAYS, SLOTS, computeCartEstimatedProfit, computeCartPromoBreakdown, formatSom, getLastDeliveredOrder } from '../utils/catalog';
+import { DAYS, SLOTS, TIERS, computeCartEstimatedProfit, computeCartPromoBreakdown, formatSom, getLastDeliveredOrder } from '../utils/catalog';
 
 export const CartView: React.FC = () => {
   const {
@@ -119,27 +118,22 @@ export const CartView: React.FC = () => {
             </PillButton>
           </div>
 
-          {totalSavings > 0 && (
-            <div className="rounded-[16px] p-4 bg-[var(--success-soft)] border border-[var(--border-hairline)] flex items-center gap-2.5 text-[15px] font-medium text-[var(--success)]">
-              <Sparkles className="w-[18px] h-[18px] flex-none" strokeWidth={1.5} />
-              <span className="tabular-nums">
-                {t.savingsRibbon(formatSom(totalSavings))}
-              </span>
-            </div>
-          )}
-
-          {/* Discount ladder card with AnorThreeSeeds */}
+          {/* One discount card: progress to the next tier + what this order saves */}
           <div className="v4-card rounded-[16px] p-4 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-9 h-9 rounded-[10px] bg-[var(--bg-raised)] text-[var(--anor-text)] flex items-center justify-center flex-none">
-                  <Tag className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                </span>
-                <span className="text-[13px] font-medium text-[var(--text-primary)] leading-snug line-clamp-2 break-words">
+            <div className="flex items-start gap-2.5">
+              <span className="w-9 h-9 rounded-[10px] bg-[var(--bg-raised)] text-[var(--anor-text)] flex items-center justify-center flex-none">
+                <Tag className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-semibold text-[var(--text-primary)] leading-snug break-words">
                   {nudgeLineText}
-                </span>
+                </div>
+                {totalSavings > 0 && (
+                  <div className="text-[13px] font-semibold text-[var(--success)] tabular-nums mt-0.5">
+                    {t.savingsRibbon(formatSom(totalSavings))}
+                  </div>
+                )}
               </div>
-              <AnorThreeSeeds currentSum={currentSum} variant="surface" showLabels={false} />
             </div>
 
             <div className="h-2 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
@@ -151,10 +145,15 @@ export const CartView: React.FC = () => {
               />
             </div>
 
-            <div className="flex justify-between text-[13px] text-[var(--text-muted)] tabular-nums">
-              <span>{lang === 'ru' ? '500 тыс. · 5%' : '500 ming · 5%'}</span>
-              <span>1 {lang === 'ru' ? 'млн' : 'mln'} · 7%</span>
-              <span>2 {lang === 'ru' ? 'млн' : 'mln'} · 10%</span>
+            <div className="flex justify-between text-[12px] font-medium text-[var(--text-secondary)] tabular-nums">
+              {TIERS.map(([minSum, pct]) => (
+                <span key={minSum}>
+                  {minSum >= 1_000_000
+                    ? `${+(minSum / 1_000_000).toFixed(1)} ${lang === 'ru' ? 'млн' : 'mln'}`
+                    : `${Math.round(minSum / 1000)} ${lang === 'ru' ? 'тыс.' : 'ming'}`}{' '}
+                  · {pct}%
+                </span>
+              ))}
             </div>
           </div>
 
@@ -175,7 +174,7 @@ export const CartView: React.FC = () => {
 
         {/* Right Column: Mening chegirmam + Schedule + Bill Breakdown */}
         <div className="space-y-6">
-          <SavingsCard variant="compact" />
+
 
           <section className="v4-card rounded-[16px] p-4 space-y-3">
             <h2 className="text-[17px] font-semibold text-[var(--text-primary)] flex items-center gap-2">
@@ -310,17 +309,12 @@ export const CartView: React.FC = () => {
       <div className="sticky bottom-0 -mx-4 md:-mx-6 px-4 md:px-6 py-3 bg-[var(--bg-card)] border-t border-[var(--border-hairline)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-20">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="block text-[11px] sm:text-xs font-normal text-[var(--text-muted)] leading-tight tabular-nums">
-              {t.cartStickyTotalLabel(totalSavings > 0 ? formatSom(totalSavings) : null)}
+            <span className="block text-[12px] font-medium text-[var(--text-secondary)] leading-tight">
+              {t.cartStickyTotalLabel(null)}
             </span>
-            <div className="text-[22px] sm:text-[26px] font-semibold leading-tight text-[var(--text-primary)] whitespace-nowrap">
+            <div className="text-[24px] font-bold leading-tight text-[var(--text-primary)] whitespace-nowrap tabular-nums">
               <TweenSom value={total} />
             </div>
-            {estimatedProfit > 0 && (
-              <span className="block text-[11px] font-medium text-[var(--success)] leading-tight tabular-nums">
-                {t.estimatedCartProfit(formatSom(estimatedProfit))}
-              </span>
-            )}
           </div>
 
           <div data-coach="cart" className="flex-none">
@@ -329,7 +323,6 @@ export const CartView: React.FC = () => {
               size="lg"
               onClick={() => setSheet({ type: 'confirmOrder' })}
             >
-              <Lock className="w-[18px] h-[18px] flex-none" strokeWidth={1.5} />
               <span>{t.placeOrderBtn}</span>
             </PillButton>
           </div>

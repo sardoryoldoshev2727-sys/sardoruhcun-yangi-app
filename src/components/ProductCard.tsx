@@ -310,62 +310,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             setSheet({ type: 'prod', id: product.id });
           }}
           style={{ transform: `translateX(${swipeX}px)` }}
-          className="relative z-10 v4-card rounded-[16px] p-4 flex items-stretch gap-3 cursor-pointer transition-transform duration-150 ease-out"
+          className="relative z-10 v4-card rounded-[16px] p-3 flex items-stretch gap-3 cursor-pointer transition-transform duration-150 ease-out"
         >
           <ProductVisual product={product} size="row" />
-          <div className="flex-1 min-w-0 flex flex-col justify-between">
-            <div>
-              <div className="font-medium text-[15px] leading-snug text-[var(--text-primary)] line-clamp-2 break-words">
+          <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
+            <div className="min-w-0">
+              <div className="font-semibold text-[15px] leading-snug text-[var(--text-primary)] line-clamp-2 break-words">
                 {displayName} {product.vol}
               </div>
-              <div className="text-[13px] text-[var(--text-muted)] mt-1 tabular-nums flex items-center gap-1.5 flex-wrap">
-                <span>{t.boxMetaLine(product.blk)}</span>
-                <span>·</span>
-                {hasPromo ? (
-                  <span className="inline-flex items-baseline gap-1.5">
-                    <span className="line-through text-[var(--text-muted)]">{formatSom(product.box)}</span>
-                    <span className="font-semibold text-[var(--text-primary)]">{formatSom(effectiveBox)}</span>
-                  </span>
-                ) : (
-                  <span>{formatSom(product.box)}</span>
-                )}
+              <div className="text-[12.5px] font-medium text-[var(--text-secondary)] mt-0.5 tabular-nums truncate">
+                {formatSom(effectiveBox)} · {t.boxMetaLine(product.blk)}
               </div>
             </div>
 
-            <div className="flex items-end justify-between gap-2 mt-3 flex-wrap">
-              <div>
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-[16px] sm:text-lg font-semibold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
-                    {formatSom(lineNet)}
-                  </span>
-                  {hasPromo && (
-                    <span className="text-xs font-normal text-[var(--text-muted)] line-through tabular-nums whitespace-nowrap">
-                      {formatSom(lineGross)}
-                    </span>
-                  )}
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[16px] font-bold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
+                  {formatSom(lineNet)}
                 </div>
-                <div className="text-[13px] font-normal text-[var(--text-secondary)] tabular-nums">
-                  {qty} {t.boxUnit} ({qty * product.blk} {t.pieceUnit})
+                <div className="text-[12px] text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                  {hasPromo ? (
+                    <span className="line-through mr-1.5">{formatSom(lineGross)}</span>
+                  ) : null}
+                  {qty * product.blk} {t.pieceUnit}
                 </div>
               </div>
 
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center h-11 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-1"
+                className="inline-flex items-center h-10 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] flex-none"
               >
                 <button
                   type="button"
                   aria-label={t.removeFromCart}
                   onClick={() => updateQty(product.id, -1)}
-                  className="w-11 h-11 rounded-l-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
+                  className="w-9 h-10 rounded-l-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
                 >
-                  <Minus className="w-4 h-4" strokeWidth={1.75} />
+                  <Minus className="w-4 h-4" strokeWidth={2} />
                 </button>
                 <button
                   type="button"
                   aria-label={`${qty} ${t.boxUnit}`}
                   onClick={() => setSheet({ type: 'quickQty', id: product.id })}
-                  className="min-w-[30px] h-11 px-1 text-center font-semibold text-sm text-[var(--text-primary)] tabular-nums hover:bg-[var(--bg-raised)] transition-colors flex items-center justify-center"
+                  className="min-w-[26px] h-10 px-0 text-center font-bold text-[15px] text-[var(--text-primary)] tabular-nums hover:bg-[var(--bg-raised)] transition-colors flex items-center justify-center"
                 >
                   <RollingNumber value={qty} />
                 </button>
@@ -373,9 +360,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   type="button"
                   aria-label={t.addToCart}
                   onClick={() => updateQty(product.id, 1)}
-                  className="w-11 h-11 rounded-r-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
+                  className="w-9 h-10 rounded-r-full flex items-center justify-center text-[var(--text-primary)] hover:bg-[var(--bg-raised)] transition-colors"
                 >
-                  <Plus className="w-4 h-4" strokeWidth={1.75} />
+                  <Plus className="w-4 h-4" strokeWidth={2} />
                 </button>
               </div>
             </div>
