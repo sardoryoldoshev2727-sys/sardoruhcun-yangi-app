@@ -893,7 +893,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         desc: "Normadan kam qolgan ichimliklarni bir bosishda savatga soladi",
       },
       cat: {
-        title: 'Yashil + bilan qo‘shing',
+        title: "+ bilan qo'shing",
         desc: 'Bosish bilan 1 quti savatga tushadi, yonidan sonini o‘zgartirasiz',
       },
       cart: {
@@ -1412,7 +1412,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         desc: 'Добавляет в корзину всё, что ниже вашей нормы',
       },
       cat: {
-        title: 'Добавляйте зелёной +',
+        title: 'Добавляйте кнопкой +',
         desc: 'Одно нажатие кладёт 1 коробку, рядом меняется количество',
       },
       cart: {

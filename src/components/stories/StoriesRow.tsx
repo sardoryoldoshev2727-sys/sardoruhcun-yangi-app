@@ -31,11 +31,11 @@ export const StoriesRow: React.FC<StoriesRowProps> = ({
                 const rect = (circle || e.currentTarget).getBoundingClientRect();
                 onOpenStory(story, rect);
               }}
-              className="v4-press snap-start flex-none w-[76px] flex flex-col items-center gap-1.5 text-center focus-visible:outline-none"
+              className="v4-press snap-start flex-none w-[74px] flex flex-col items-center gap-1.5 text-center focus-visible:outline-none"
             >
               <div
                 data-story-circle
-                className={`w-[77px] h-[77px] rounded-full p-[2.5px] transition-colors duration-200 ${
+                className={`w-[73px] h-[73px] rounded-full p-[2.5px] transition-colors duration-200 ${
                   isSeen ? 'bg-[var(--border-hairline)]' : 'bg-[var(--anor)]'
                 }`}
               >
@@ -45,7 +45,7 @@ export const StoriesRow: React.FC<StoriesRowProps> = ({
                     alt={story.title}
                     loading="lazy"
                     decoding="async"
-                    className="w-[68px] h-[68px] rounded-full object-cover bg-[var(--bg-raised)]"
+                    className="w-16 h-16 rounded-full object-cover bg-[var(--bg-raised)]"
                   />
                 </div>
               </div>

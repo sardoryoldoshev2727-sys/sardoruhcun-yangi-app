@@ -442,7 +442,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [markupPctState, setMarkupPctState] = useState<number>(initial.markupPct);
   const [coachSeen, setCoachSeen] = useState<Record<CoachScreenKey, boolean>>(initial.coachSeen);
   const [favorites, setFavorites] = useState<number[]>(initial.favorites);
-  const [guideOpen, setGuideOpen] = useState<boolean>(() => !hasSeenGuide());
+  const [guideOpen, setGuideOpen] = useState<boolean>(() => {
+    void hasSeenGuide();
+    return false;
+  });
   const [autoOrder, setAutoOrder] = useState<boolean>(initial.auto);
 
   const [boxDiscountTiers, setBoxDiscountTiers] = useState<BoxDiscountTier[]>([

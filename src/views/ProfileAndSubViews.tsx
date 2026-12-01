@@ -1080,7 +1080,7 @@ export const MonthlyReportView: React.FC = () => {
       )}
 
       <PillButton
-        level="primary"
+        level="outline"
         size="lg"
         fullWidth
         onClick={() => void handleShareTelegram()}
@@ -1221,7 +1221,7 @@ export const ShopView: React.FC = () => {
       <p className="text-xs text-[var(--text-muted)] px-1">
         O&apos;zgartirish operator orqali — yuk noto&apos;g&apos;ri manzilga ketmasligi uchun.
       </p>
-      <PillButton level="primary" size="lg" fullWidth onClick={() => openPage('chat')}>
+      <PillButton level="outline" size="lg" fullWidth onClick={() => openPage('chat')}>
         <MessageCircle className="w-[18px] h-[18px]" strokeWidth={1.5} />
         <span>{t.writeOperatorBtn}</span>
       </PillButton>

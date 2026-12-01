@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calendar, Clock, Lock, Pencil, Plus, Sparkles, Tag, Trash2 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { SavingsCard } from '../components/SavingsCard';
 import { CartSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
 import { AnorThreeSeeds, PillButton, TweenSom } from '../components/V4Primitives';
@@ -172,8 +173,10 @@ export const CartView: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Schedule + Bill Breakdown */}
+        {/* Right Column: Mening chegirmam + Schedule + Bill Breakdown */}
         <div className="space-y-6">
+          <SavingsCard variant="compact" />
+
           <section className="v4-card rounded-[16px] p-4 space-y-3">
             <h2 className="text-[17px] font-semibold text-[var(--text-primary)] flex items-center gap-2">
               <Calendar className="w-[18px] h-[18px] text-[var(--anor-text)]" strokeWidth={1.5} />

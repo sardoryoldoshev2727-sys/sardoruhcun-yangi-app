@@ -1,10 +1,11 @@
-import React from 'react';
-import { Check, ClipboardCheck, PackagePlus, Plus } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, ClipboardCheck, Clock, PackagePlus, Plus } from 'lucide-react';
 import { ShelfRowCard } from '../components/ProductCard';
 import { ShelfSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
 import { PillButton } from '../components/V4Primitives';
 import { useStore } from '../context/StoreContext';
+import { getCutoffCountdown } from '../utils/catalog';
 
 export const ShelfView: React.FC = () => {
   const {
@@ -21,10 +22,20 @@ export const ShelfView: React.FC = () => {
     getShelfNeed,
     isShelfLow,
     hasCountedToday,
+    countStreakDates,
     fillShelfNeedsToCart,
     setSheet,
     t,
   } = useStore();
+
+  const [countdown, setCountdown] = useState(() => getCutoffCountdown());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setCountdown(getCutoffCountdown());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   if (loadError) {
     return (
@@ -69,15 +80,44 @@ export const ShelfView: React.FC = () => {
   const criticalPct = Math.round((criticalCount / totalItems) * 100);
   const lowPct = Math.round((lowBucketCount / totalItems) * 100);
   const okPct = Math.max(0, 100 - criticalPct - lowPct);
+  const streakCount = countStreakDates.length;
 
   return (
     <div className="space-y-6">
-      {/* Bright Summary Hero Card */}
-      <section
-        className={`v4-card rounded-[16px] p-4 space-y-4 ${
-          totalNeedAll > 0 ? 'border-[var(--anor)]/25' : ''
-        }`}
-      >
+      {/* Daily count + cutoff reminder moved cleanly into Javonim */}
+      {!hasCountedToday && sortedShelf.length > 0 && (
+        <section className="v4-card rounded-[16px] p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1 flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-[10px] bg-[var(--bg-raised)] text-[var(--text-secondary)] flex items-center justify-center flex-none">
+                <ClipboardCheck className="w-[18px] h-[18px]" strokeWidth={1.5} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[14px] font-medium text-[var(--text-primary)] leading-snug">
+                  {t.shelfReminderShort}
+                </div>
+                {streakCount > 0 && (
+                  <div className="text-[12px] text-[var(--text-muted)] tabular-nums">
+                    {t.shelfStreakLabel(streakCount)}
+                  </div>
+                )}
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-[var(--bg-raised)] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-semibold tabular-nums whitespace-nowrap flex-none">
+              {countdown.hh}:{countdown.mm}:{countdown.ss}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
+            <Clock className="w-3.5 h-3.5 flex-none" strokeWidth={1.5} />
+            <span>
+              {countdown.isBeforeCutoff ? t.cutoffShortPrefix : t.cutoffTomorrowShortPrefix}
+            </span>
+          </div>
+        </section>
+      )}
+
+      {/* Summary Hero Card — ONE green buy CTA, neutral outline Sanash */}
+      <section className="v4-card rounded-[16px] p-4 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="text-[13px] font-medium text-[var(--text-muted)]">
@@ -97,7 +137,7 @@ export const ShelfView: React.FC = () => {
 
           <PillButton
             data-coach="shelf"
-            level={hasCountedToday ? 'tonal' : 'primary'}
+            level="outline"
             size="sm"
             onClick={() => setSheet({ type: 'shelfCheck' })}
           >
@@ -174,7 +214,7 @@ export const ShelfView: React.FC = () => {
             <button
               type="button"
               onClick={() => setEditShelf((v) => !v)}
-              className="min-h-[44px] -my-2 px-2 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--anor-text)]"
+              className="min-h-[44px] -my-2 px-2 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--text-secondary)]"
             >
               {editShelf && <Check className="w-3.5 h-3.5" strokeWidth={1.75} />}
               <span>{editShelf ? t.doneLabel : t.editLabel}</span>

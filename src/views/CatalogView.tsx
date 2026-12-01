@@ -268,7 +268,7 @@ export const CatalogView: React.FC = () => {
   }
 
   return (
-    <div ref={rootRef} className="space-y-5 pb-2">
+    <div ref={rootRef} className="space-y-6 pb-2">
       {/* Oqtepa-style Sticky Header: Search field + category chips row */}
       <div className="sticky top-0 z-20 -mx-4 md:-mx-6 px-4 md:px-6 pt-3 pb-2.5 bg-[var(--bg-app)] border-b border-[var(--border-hairline)] space-y-2.5">
         <div className="flex items-center gap-2">
@@ -364,7 +364,7 @@ export const CatalogView: React.FC = () => {
             <button
               type="button"
               onClick={() => openPage('promo')}
-              className="min-h-[44px] -my-2 px-1 inline-flex items-center gap-0.5 text-[13px] font-medium text-[var(--anor-text)]"
+              className="min-h-[44px] -my-2 px-1 inline-flex items-center gap-0.5 text-[13px] font-medium text-[var(--text-secondary)]"
             >
               <span>{t.allPromosLink}</span>
               <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
@@ -420,7 +420,7 @@ export const CatalogView: React.FC = () => {
             <button
               type="button"
               onClick={resetCatalogFilters}
-              className="min-h-[44px] -my-2 px-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--anor-text)]"
+              className="min-h-[44px] -my-2 px-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)]"
             >
               <RotateCcw className="w-4 h-4" strokeWidth={1.75} />
               <span>{t.clearFilters}</span>

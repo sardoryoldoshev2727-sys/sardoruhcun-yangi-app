@@ -2,43 +2,36 @@ import React from 'react';
 
 export const HomeSkeleton: React.FC = () => (
   <div className="space-y-6" aria-busy="true">
-    {/* Stories circles */}
+    {/* Stories circles (64 px) */}
     <div className="flex gap-3 overflow-hidden">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex-none w-[76px] flex flex-col items-center gap-1.5">
-          <div className="w-[74px] h-[74px] rounded-full skeleton-shimmer" />
+        <div key={i} className="flex-none w-[74px] flex flex-col items-center gap-1.5">
+          <div className="w-[72px] h-[72px] rounded-full skeleton-shimmer" />
           <div className="h-3 w-14 rounded-lg skeleton-shimmer" />
         </div>
       ))}
     </div>
 
-    {/* Compact savings card */}
-    <div className="v4-card rounded-[16px] p-4 space-y-3">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-[10px] skeleton-shimmer" />
-          <div className="space-y-1.5">
-            <div className="h-3 w-24 rounded-lg skeleton-shimmer" />
-            <div className="h-4 w-36 rounded-lg skeleton-shimmer" />
-          </div>
-        </div>
-        <div className="h-7 w-12 rounded-lg skeleton-shimmer" />
-      </div>
-      <div className="h-2 w-full rounded-full skeleton-shimmer" />
-    </div>
-
     {/* 16:7 promo banner */}
     <div className="w-full aspect-[16/7] rounded-[16px] skeleton-shimmer" />
 
-    {/* Quick order horizontal cards */}
+    {/* Category chips */}
+    <div className="flex gap-2 overflow-hidden">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="h-11 w-20 rounded-full skeleton-shimmer flex-none" />
+      ))}
+    </div>
+
+    {/* Tez buyurtma 2-column product cards */}
     <div className="space-y-3">
       <div className="h-5 w-32 rounded-lg skeleton-shimmer" />
-      <div className="flex gap-3 overflow-hidden">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="w-36 flex-none v4-card rounded-[16px] p-3 space-y-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="v4-card rounded-[16px] p-3 space-y-2.5">
             <div className="aspect-square w-full rounded-[12px] skeleton-shimmer" />
             <div className="h-3.5 w-4/5 rounded-lg skeleton-shimmer" />
-            <div className="h-4 w-20 rounded-lg skeleton-shimmer" />
+            <div className="h-3 w-1/2 rounded-lg skeleton-shimmer" />
+            <div className="h-4 w-24 rounded-lg skeleton-shimmer" />
           </div>
         ))}
       </div>

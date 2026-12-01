@@ -391,7 +391,7 @@ export const OrdersView: React.FC = () => {
                   <div className="flex gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
                     <div className="flex-1">
                       <PillButton
-                        level="primary"
+                        level="outline"
                         fullWidth
                         onClick={() => openOrderTrack(heroOrder.id)}
                       >
@@ -554,7 +554,7 @@ export const OrdersView: React.FC = () => {
                     {o.status === 'Yetkazildi' && (
                       <div className="flex-1 min-w-[130px]">
                         <PillButton
-                          level="tonal"
+                          level="outline"
                           fullWidth
                           onClick={() => repeatOrderToCart(o.items)}
                         >
@@ -566,7 +566,7 @@ export const OrdersView: React.FC = () => {
 
                     {o.status === 'Yetkazildi' && !rating && (
                       <PillButton
-                        level="tonal"
+                        level="outline"
                         onClick={() => setSheet({ type: 'rateOrder', orderId: o.id })}
                       >
                         <Star className="w-[18px] h-[18px]" strokeWidth={1.5} />
@@ -724,7 +724,7 @@ export const OrderDetailView: React.FC = () => {
       <div className="space-y-2">
         {(order.status === 'Yuborildi' || order.status === 'Tasdiqlandi' || order.status === "Yo'lda") && (
           <PillButton
-            level="primary"
+            level="outline"
             fullWidth
             onClick={() => openOrderTrack(order.id)}
           >
@@ -734,7 +734,7 @@ export const OrderDetailView: React.FC = () => {
         )}
         {order.status === 'Yetkazildi' && !rating && (
           <PillButton
-            level="tonal"
+            level="outline"
             fullWidth
             onClick={() => setSheet({ type: 'rateOrder', orderId: order.id })}
           >
@@ -744,7 +744,7 @@ export const OrderDetailView: React.FC = () => {
         )}
         {order.status === 'Yetkazildi' && (
           <PillButton
-            level="tonal"
+            level="outline"
             fullWidth
             onClick={() => repeatOrderToCart(order.items)}
           >
@@ -757,7 +757,7 @@ export const OrderDetailView: React.FC = () => {
           fullWidth
           onClick={() => openPage('chat')}
         >
-          <MessageCircle className="w-[18px] h-[18px] text-[var(--anor-text)]" strokeWidth={1.5} />
+          <MessageCircle className="w-[18px] h-[18px] text-[var(--text-secondary)]" strokeWidth={1.5} />
           <span>{t.writeOperatorBtn}</span>
         </PillButton>
         {canCancel && (
@@ -928,7 +928,7 @@ export const TrackView: React.FC = () => {
       <div className="flex gap-3">
         <div className="flex-1">
           <PillButton
-            level="primary"
+            level="buy"
             fullWidth
             done={handoverDone}
             onClick={() => {
@@ -1065,7 +1065,7 @@ export const SuccessView: React.FC = () => {
 
         <div className="space-y-2.5 pt-1">
           <PillButton
-            level="primary"
+            level="outline"
             size="lg"
             fullWidth
             onClick={() => {

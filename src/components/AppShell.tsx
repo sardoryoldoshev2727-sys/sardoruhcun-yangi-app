@@ -102,6 +102,9 @@ export const AppShell: React.FC = () => {
     page,
     navDirection,
     cart,
+    shelf,
+    getShelfNeed,
+    hasCountedToday,
     products,
     productsById,
     checkoutQuote,
@@ -139,6 +142,29 @@ export const AppShell: React.FC = () => {
   const prevCartCountRef = useRef(cartCount);
   const [showToTop, setShowToTop] = useState(false);
   const [pillBumpKey, setPillBumpKey] = useState(0);
+  const [sessionCoachConsumed, setSessionCoachConsumed] = useState(false);
+  const coachShownThisSessionRef = useRef(false);
+
+  const shelfNeedCount = useMemo(
+    () => shelf.reduce((sum, s) => sum + getShelfNeed(s[0]), 0),
+    [shelf, getShelfNeed],
+  );
+  const shelfNeedsDot = shelfNeedCount === 0 && !hasCountedToday && shelf.length > 0;
+  const visibleCoach = activeCoach === 'cat' && !sessionCoachConsumed ? 'cat' : null;
+
+  useEffect(() => {
+    if (visibleCoach === 'cat') {
+      coachShownThisSessionRef.current = true;
+      const timer = window.setTimeout(() => {
+        setSessionCoachConsumed(true);
+        dismissCoach('cat');
+      }, 4000);
+      return () => window.clearTimeout(timer);
+    }
+    if (coachShownThisSessionRef.current && !sessionCoachConsumed) {
+      setSessionCoachConsumed(true);
+    }
+  }, [visibleCoach, sessionCoachConsumed, dismissCoach]);
 
   useEffect(() => {
     if (cartCount > prevCartCountRef.current) {
@@ -525,7 +551,7 @@ export const AppShell: React.FC = () => {
             className="w-9 h-9 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-hairline)] object-contain p-1 flex-none"
           />
           <div className="min-w-0">
-            <h1 className="text-[20px] sm:text-[22px] font-semibold leading-tight text-[var(--text-primary)] truncate">
+            <h1 className="text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">
               {shop?.name || "«Baraka» do'koni"}
             </h1>
             <small className="block text-[11px] text-[var(--text-secondary)] truncate">
@@ -629,7 +655,8 @@ export const AppShell: React.FC = () => {
               <nav className="space-y-1">
                 {desktopNavItems.map(({ id, label, icon: Icon, pushedPage }) => {
                   const active = pushedPage ? page === pushedPage : tab === id && !page;
-                  const badge = id === 'cart' ? cartCount : 0;
+                  const badge = id === 'cart' ? cartCount : id === 'shelf' ? shelfNeedCount : 0;
+                  const showDot = id === 'shelf' && shelfNeedsDot;
                   return (
                     <button
                       key={id}
@@ -649,11 +676,13 @@ export const AppShell: React.FC = () => {
                     >
                       <Icon className="w-[18px] h-[18px] flex-none" strokeWidth={1.5} />
                       <span className="flex-1 text-left truncate">{label}</span>
-                      {badge > 0 && (
+                      {badge > 0 ? (
                         <span className="min-w-[20px] h-5 px-2 rounded-full bg-[var(--anor)] text-white text-xs font-semibold flex items-center justify-center tabular-nums">
                           {badge}
                         </span>
-                      )}
+                      ) : showDot ? (
+                        <span className="w-2 h-2 rounded-full bg-[var(--anor)] flex-none" />
+                      ) : null}
                     </button>
                   );
                 })}
@@ -883,7 +912,8 @@ export const AppShell: React.FC = () => {
             <nav className="md:hidden absolute left-0 right-0 bottom-0 min-h-[60px] bg-[var(--bg-card)] border-t border-[var(--border-hairline)] grid grid-cols-5 z-30 pb-[env(safe-area-inset-bottom)]">
               {mobileNavItems.map(({ id, label, icon: Icon }) => {
                 const active = tab === id;
-                const badge = id === 'cart' ? cartCount : 0;
+                const badge = id === 'cart' ? cartCount : id === 'shelf' ? shelfNeedCount : 0;
+                const showDot = id === 'shelf' && shelfNeedsDot;
                 return (
                   <button
                     key={id}
@@ -900,11 +930,13 @@ export const AppShell: React.FC = () => {
                     )}
                     <Icon className="w-6 h-6 flex-none" strokeWidth={1.75} />
                     <span className="truncate max-w-full leading-none">{label}</span>
-                    {badge > 0 && (
+                    {badge > 0 ? (
                       <span className="absolute top-1 left-[calc(50%+6px)] min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--anor)] text-white text-[11px] font-semibold flex items-center justify-center border-2 border-[var(--bg-card)] tabular-nums">
                         {badge}
                       </span>
-                    )}
+                    ) : showDot ? (
+                      <span className="absolute top-1.5 left-[calc(50%+10px)] w-2.5 h-2.5 rounded-full bg-[var(--anor)] border-2 border-[var(--bg-card)]" />
+                    ) : null}
                   </button>
                 );
               })}
@@ -1068,7 +1100,7 @@ export const AppShell: React.FC = () => {
                   </strong>
                 </div>
                 <PillButton
-                  level={cartCount > 0 ? 'buy' : 'primary'}
+                  level={cartCount > 0 ? 'buy' : 'outline'}
                   size="lg"
                   fullWidth
                   onClick={() => goTab(cartCount > 0 ? 'cart' : 'cat')}
@@ -1081,14 +1113,17 @@ export const AppShell: React.FC = () => {
           )}
         </div>
 
-        {/* Bottom Sheets, Modals & 1-Time Screen Coach Marks */}
+        {/* Bottom Sheets, Modals & 1-Time Screen Coach Mark (Catalog only, max 1 per session) */}
         <SheetsAndModals />
         <CoachMarkSpotlight
-          coachKey={activeCoach}
-          title={activeCoach ? t.coachTips[activeCoach].title : ''}
-          desc={activeCoach ? t.coachTips[activeCoach].desc : ''}
+          coachKey={visibleCoach}
+          title={visibleCoach ? t.coachTips[visibleCoach].title : ''}
+          desc={visibleCoach ? t.coachTips[visibleCoach].desc : ''}
           doneLabel={t.coachDoneBtn}
-          onDismiss={() => dismissCoach()}
+          onDismiss={() => {
+            setSessionCoachConsumed(true);
+            dismissCoach('cat');
+          }}
         />
       </div>
     </MotionConfig>

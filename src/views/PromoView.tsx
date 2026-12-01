@@ -12,7 +12,6 @@ import {
   TIERS,
   formatNumberThin,
   formatSom,
-  getFlavorTint,
   getPromoBoxPrice,
 } from '../utils/catalog';
 
@@ -96,7 +95,7 @@ export const PromoView: React.FC = () => {
               onClick={() => setFilter(seg.id)}
               className={`flex-none min-h-[44px] px-4 rounded-full text-[13px] font-medium border transition-colors whitespace-nowrap ${
                 active
-                  ? 'bg-[var(--ink-fill)] text-[var(--ink-text)] border-[var(--ink-fill)]'
+                  ? 'bg-[var(--anor)] text-white border-[var(--anor)]'
                   : 'bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-hairline)]'
               }`}
             >
@@ -155,19 +154,18 @@ export const PromoView: React.FC = () => {
                       <ProductVisual
                         product={prod}
                         size="row"
-                        tileBg={getFlavorTint(prod)}
                       />
 
                       <div className="flex-1 min-w-0 space-y-1.5">
                         <div className="flex items-center justify-between gap-1.5 flex-wrap">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {hasPct && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] text-xs font-semibold tabular-nums">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#171717] text-xs font-bold tabular-nums">
                                 −{prod.promoPct}%
                               </span>
                             )}
                             {hasGift && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] text-xs font-semibold tabular-nums">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#171717] text-xs font-bold tabular-nums">
                                 {giftBuy}+{giftFree}
                               </span>
                             )}
@@ -365,7 +363,7 @@ export const PromoView: React.FC = () => {
             </div>
           </div>
 
-          <PillButton level="primary" fullWidth onClick={() => goTab('cat')}>
+          <PillButton level="outline" fullWidth onClick={() => goTab('cat')}>
             <span>{t.goToCatalog}</span>
             <ArrowRight className="w-[18px] h-[18px]" strokeWidth={1.5} />
           </PillButton>

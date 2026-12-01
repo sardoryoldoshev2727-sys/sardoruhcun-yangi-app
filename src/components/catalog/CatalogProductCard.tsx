@@ -31,21 +31,13 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
   const isNew = Boolean(product.isNew);
   const color = getFlavorColor(product);
 
-  const [imgLoaded, setImgLoaded] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
-    setImgLoaded(false);
     setImgFailed(false);
   }, [product.id, product.photo]);
 
   const showPhoto = Boolean(product.photo) && !imgFailed;
-
-  const discountBadge = hasPromoPct
-    ? `−${product.promoPct}%`
-    : hasGift
-      ? `${product.giftBuyBoxes}+${product.giftFreeBoxes}`
-      : null;
 
   const topLeftTag = product.out
     ? t.outOfStock
@@ -58,12 +50,12 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
   return (
     <article
       onClick={() => setSheet({ type: 'prod', id: product.id })}
-      className={`v4-card h-full rounded-[16px] p-3 flex flex-col cursor-pointer transition-colors duration-150 hover:border-[var(--border-strong)] ${
+      className={`v4-card h-full rounded-[16px] p-2.5 sm:p-3 flex flex-col cursor-pointer transition-colors duration-150 hover:border-[var(--border-strong)] ${
         product.out ? '' : 'v4-press'
       }`}
     >
-      {/* Square white photo tile (product centered at 86% height) */}
-      <div className="relative aspect-square w-full rounded-[12px] bg-white overflow-hidden flex items-center justify-center p-2 border border-[var(--border-hairline)]">
+      {/* Square pure-white photo tile (product fills 88% height, crisp, zero grey overlay) */}
+      <div className="relative aspect-square w-full rounded-[12px] bg-white overflow-hidden flex items-center justify-center p-1.5 border border-[var(--border-hairline)]">
         {showPhoto ? (
           <img
             src={product.photo}
@@ -75,37 +67,46 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
             onLoad={(e) => {
               if (e.currentTarget.naturalWidth === 0) {
                 setImgFailed(true);
-              } else {
-                setImgLoaded(true);
               }
             }}
-            className={`h-[86%] w-auto max-w-[86%] object-contain mix-blend-multiply transition-opacity duration-200 ${
-              imgLoaded ? 'opacity-100' : 'opacity-0'
-            } ${product.out ? 'grayscale opacity-50' : ''}`}
+            className={`h-[88%] w-auto max-w-[90%] object-contain ${
+              product.out ? 'grayscale opacity-50' : ''
+            }`}
           />
         ) : (
-          <div className={product.out ? 'grayscale opacity-50' : ''}>
-            <BottleSvg product={product} color={color} className="h-[86%] w-auto max-h-28" />
+          <div className={`h-[88%] flex items-center justify-center ${product.out ? 'grayscale opacity-50' : ''}`}>
+            <BottleSvg product={product} color={color} className="h-full w-auto" />
           </div>
         )}
 
         {/* Small neutral TOP / YANGI / Tugagan tag top-left (only when data provides it) */}
         {topLeftTag && (
-          <span
-            className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wide pointer-events-none ${
-              product.out
-                ? 'bg-[#F5F1EE] text-[#737373]'
-                : 'bg-[#F5F1EE] text-[#171717]'
-            }`}
-          >
+          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#F5F1EE] text-[#171717] text-[10px] font-medium tracking-wide pointer-events-none">
             {topLeftTag}
           </span>
         )}
 
-        {/* Promo yellow discount badge ONLY for discount badges */}
-        {discountBadge && !product.out && (
-          <span className="absolute top-2 right-2 min-w-[34px] h-[24px] px-1.5 rounded-full bg-[#FACC15] text-[#171717] text-[11px] font-semibold tabular-nums flex items-center justify-center pointer-events-none">
-            {discountBadge}
+        {/* Korzinka-style round/oval yellow price sticker for promo items (image 6) */}
+        {hasPromoPct && !product.out && (
+          <div className="absolute bottom-1.5 left-1.5 z-10 pointer-events-none">
+            <div className="relative rounded-[18px] bg-[#FACC15] text-[#171717] px-2.5 py-1.5 shadow-sm leading-none">
+              <div className="text-[10px] font-medium line-through opacity-75 tabular-nums whitespace-nowrap">
+                {formatNumberThin(product.box)}
+              </div>
+              <div className="text-[13px] font-bold tabular-nums whitespace-nowrap mt-0.5">
+                {formatNumberThin(effPrice)}
+              </div>
+              <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-[#FDE047] border border-[#171717]/15 text-[#171717] text-[10px] font-bold tabular-nums">
+                −{product.promoPct}%
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Gift promo yellow sticker when giftBuyBoxes is set without promoPct */}
+        {!hasPromoPct && hasGift && !product.out && (
+          <span className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-[#FACC15] text-[#171717] text-[11px] font-bold tabular-nums pointer-events-none">
+            {product.giftBuyBoxes}+{product.giftFreeBoxes}
           </span>
         )}
 
@@ -179,23 +180,16 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
         {product.vol} · {t.boxMetaLine(product.blk)}
       </div>
 
-      {/* Price (old struck small muted above when promo, new 16/600) */}
+      {/* Price (16/600) */}
       <div className="mt-auto pt-2">
         {product.out ? (
           <div className="text-[14px] font-medium text-[var(--text-muted)]">
             {t.outOfStock}
           </div>
         ) : (
-          <div className="leading-tight">
-            {hasPromoPct && (
-              <div className="text-[11px] font-normal text-[var(--text-muted)] line-through tabular-nums">
-                {formatNumberThin(product.box)} so&apos;m
-              </div>
-            )}
-            <div className="text-[16px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
-              {formatNumberThin(effPrice)}{' '}
-              <span className="text-[12px] font-normal text-[var(--text-muted)]">so&apos;m</span>
-            </div>
+          <div className="text-[16px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-tight">
+            {formatNumberThin(effPrice)}{' '}
+            <span className="text-[12px] font-normal text-[var(--text-muted)]">so&apos;m</span>
           </div>
         )}
       </div>

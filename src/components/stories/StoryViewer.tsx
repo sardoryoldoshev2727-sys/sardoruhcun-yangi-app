@@ -431,13 +431,13 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
           </motion.div>
         </AnimatePresence>
 
-        {/* Top gradient + progress bars + header (fades out while holding) */}
+        {/* Top-edge progress bars + top-right close X (fades out while holding) */}
         <div
-          className={`absolute inset-x-0 top-0 z-20 pt-[max(12px,env(safe-area-inset-top))] px-3 pb-8 bg-gradient-to-b from-black/65 via-black/30 to-transparent transition-opacity duration-150 ${
+          className={`absolute inset-x-0 top-0 z-20 pt-[max(10px,env(safe-area-inset-top))] px-3 pb-6 bg-gradient-to-b from-black/45 via-black/15 to-transparent transition-opacity duration-150 ${
             paused ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
-          {/* Segmented 2px progress bars */}
+          {/* Segmented 2px progress bars at very top edge */}
           <div className="flex items-center gap-1.5 mb-3">
             {currentStory.slides.map((sl, idx) => {
               const fillPct =
@@ -445,7 +445,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
               return (
                 <div
                   key={sl.id}
-                  className="flex-1 h-[2px] rounded-full bg-white/35 overflow-hidden"
+                  className="flex-1 h-[2px] rounded-full bg-white/40 overflow-hidden"
                 >
                   <div
                     className="h-full bg-white rounded-full"
@@ -456,79 +456,51 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={currentStory.cover}
-                alt=""
-                aria-hidden="true"
-                className="w-8 h-8 rounded-full object-cover border border-white/30 flex-none"
-              />
-              <div className="min-w-0">
-                <div className="text-[13px] font-semibold text-white truncate leading-tight">
-                  {currentStory.title}
-                </div>
-                {currentStory.meta && (
-                  <div className="text-[11px] text-white/75 truncate leading-tight">
-                    {currentStory.meta}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1 flex-none" onClick={(e) => e.stopPropagation()}>
-              {currentSlide.type === 'video' && (
-                <button
-                  type="button"
-                  aria-label={muted ? 'Ovozni yoqish' : "Ovozni o'chirish"}
-                  onClick={() => setMuted((m) => !m)}
-                  className="w-11 h-11 rounded-full bg-black/35 text-white flex items-center justify-center"
-                >
-                  {muted ? (
-                    <VolumeX className="w-[18px] h-[18px]" strokeWidth={1.75} />
-                  ) : (
-                    <Volume2 className="w-[18px] h-[18px]" strokeWidth={1.75} />
-                  )}
-                </button>
-              )}
+          <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
+            {currentSlide.type === 'video' && (
               <button
                 type="button"
-                aria-label="Yopish"
-                onClick={requestClose}
-                className="w-11 h-11 rounded-full bg-black/35 text-white flex items-center justify-center"
+                aria-label={muted ? 'Ovozni yoqish' : "Ovozni o'chirish"}
+                onClick={() => setMuted((m) => !m)}
+                className="w-11 h-11 rounded-full bg-black/40 text-white flex items-center justify-center"
               >
-                <X className="w-5 h-5" strokeWidth={1.75} />
+                {muted ? (
+                  <VolumeX className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                ) : (
+                  <Volume2 className="w-[18px] h-[18px]" strokeWidth={1.75} />
+                )}
               </button>
-            </div>
+            )}
+            <button
+              type="button"
+              aria-label="Yopish"
+              onClick={requestClose}
+              className="w-11 h-11 rounded-full bg-white text-[#171717] shadow-sm flex items-center justify-center"
+            >
+              <X className="w-5 h-5" strokeWidth={2.25} />
+            </button>
           </div>
         </div>
 
-        {/* Bottom caption scrim + white pill CTA */}
-        {(currentSlide.caption || currentSlide.cta) && (
+        {/* Single white pill CTA button at bottom */}
+        {currentSlide.cta && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`absolute inset-x-0 bottom-0 z-20 px-4 pt-16 pb-[max(20px,env(safe-area-inset-bottom))] bg-gradient-to-t from-black/85 via-black/50 to-transparent space-y-3 transition-opacity duration-150 ${
+            className={`absolute inset-x-0 bottom-0 z-20 px-4 pt-8 pb-[max(24px,env(safe-area-inset-bottom))] transition-opacity duration-150 ${
               paused ? 'opacity-0 pointer-events-none' : 'opacity-100'
             }`}
           >
-            {currentSlide.caption && (
-              <p className="text-[15px] font-medium text-white leading-snug">
-                {currentSlide.caption}
-              </p>
-            )}
-            {currentSlide.cta && (
-              <button
-                type="button"
-                onClick={() => {
-                  const action = currentSlide.cta!.action;
-                  onClose();
-                  onCtaAction(action);
-                }}
-                className="v4-press w-full min-h-[48px] px-5 rounded-full bg-white text-[#171717] text-[15px] font-semibold flex items-center justify-center"
-              >
-                {currentSlide.cta.label}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                const action = currentSlide.cta!.action;
+                onClose();
+                onCtaAction(action);
+              }}
+              className="v4-press w-full min-h-[50px] px-6 rounded-full bg-white text-[#171717] text-[15px] font-semibold shadow-lg flex items-center justify-center"
+            >
+              {currentSlide.cta.label}
+            </button>
           </div>
         )}
       </motion.div>

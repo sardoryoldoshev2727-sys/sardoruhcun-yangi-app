@@ -66,7 +66,7 @@ function renderBadge(product: Product, t: ReturnType<typeof useStore>['t']) {
         );
       case 'promo':
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] text-[11px] font-medium tabular-nums">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FACC15] text-[#171717] text-[11px] font-bold tabular-nums">
             −{product.promoPct || 5}%
           </span>
         );
@@ -82,7 +82,7 @@ function renderBadge(product: Product, t: ReturnType<typeof useStore>['t']) {
   }
   if (product.giftBuyBoxes && product.giftFreeBoxes) {
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] text-[11px] font-medium tabular-nums">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FACC15] text-[#171717] text-[11px] font-bold tabular-nums">
         {product.giftBuyBoxes}+{product.giftFreeBoxes}
       </span>
     );
@@ -323,7 +323,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 {hasPromo ? (
                   <span className="inline-flex items-baseline gap-1.5">
                     <span className="line-through text-[var(--text-muted)]">{formatSom(product.box)}</span>
-                    <span className="font-medium text-[var(--anor-text)]">{formatSom(effectiveBox)}</span>
+                    <span className="font-semibold text-[var(--text-primary)]">{formatSom(effectiveBox)}</span>
                   </span>
                 ) : (
                   <span>{formatSom(product.box)}</span>

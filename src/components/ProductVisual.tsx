@@ -55,20 +55,15 @@ export const BottleSvg: React.FC<{ product: Product; color: string; className?: 
 export const ProductVisual: React.FC<ProductVisualProps> = ({
   product,
   size = 'row',
-  tileBg,
 }) => {
   const color = getFlavorColor(product);
-  const [imgLoaded, setImgLoaded] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
-    setImgLoaded(false);
     setImgFailed(false);
   }, [product.id, product.photo]);
 
   const showPhoto = Boolean(product.photo) && !imgFailed;
-  const tileStyle = tileBg ? { backgroundColor: tileBg } : undefined;
-  const tileSurfaceClass = tileBg ? '' : 'bg-white';
 
   const renderBottle = (imgClass: string, svgClass: string) =>
     showPhoto ? (
@@ -82,13 +77,9 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
         onLoad={(e) => {
           if (e.currentTarget.naturalWidth === 0) {
             setImgFailed(true);
-          } else {
-            setImgLoaded(true);
           }
         }}
-        className={`${imgClass} mix-blend-multiply transition-opacity duration-200 ${
-          imgLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={imgClass}
       />
     ) : (
       <BottleSvg product={product} color={color} className={svgClass} />
@@ -96,13 +87,10 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   if (size === 'hero') {
     return (
-      <div
-        style={tileStyle}
-        className={`relative flex items-center justify-center w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-[12px] p-[6px] overflow-hidden border border-[var(--border-hairline)] ${tileSurfaceClass}`}
-      >
+      <div className="relative flex items-center justify-center w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-[12px] p-1 overflow-hidden border border-[var(--border-hairline)] bg-white">
         {renderBottle(
-          'relative z-10 max-h-[86%] max-w-full object-contain',
-          'relative z-10 h-[86%] w-auto',
+          'relative z-10 max-h-[88%] max-w-[90%] object-contain',
+          'relative z-10 h-[88%] w-auto',
         )}
       </div>
     );
@@ -110,24 +98,18 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   if (size === 'mini') {
     return (
-      <div
-        style={tileStyle}
-        className={`relative flex-none w-12 h-14 rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-[6px] overflow-hidden`}
-      >
-        {renderBottle('relative z-10 max-w-full max-h-[86%] object-contain', 'relative z-10 w-7 h-10')}
+      <div className="relative flex-none w-12 h-14 rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-1 overflow-hidden">
+        {renderBottle('relative z-10 max-w-[90%] max-h-[88%] object-contain', 'relative z-10 w-7 h-10')}
       </div>
     );
   }
 
   if (size === 'large') {
     return (
-      <div
-        style={tileStyle}
-        className={`relative h-52 rounded-[16px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-5 overflow-hidden`}
-      >
+      <div className="relative h-56 rounded-[16px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-3 overflow-hidden">
         {renderBottle(
-          'relative z-10 max-h-[88%] max-w-[74%] object-contain',
-          'relative z-10 h-[86%] w-auto',
+          'relative z-10 max-h-[90%] max-w-[84%] object-contain',
+          'relative z-10 h-[88%] w-auto',
         )}
       </div>
     );
@@ -136,14 +118,13 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   if (size === 'grid') {
     return (
       <div
-        style={tileStyle}
-        className={`relative aspect-square w-full rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-3 overflow-hidden ${
-          product.out ? 'grayscale opacity-55' : ''
+        className={`relative aspect-square w-full rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-1.5 overflow-hidden ${
+          product.out ? 'grayscale opacity-50' : ''
         }`}
       >
         {renderBottle(
-          'relative z-10 h-[86%] w-auto max-w-[82%] object-contain',
-          'relative z-10 h-[86%] w-auto flex-none',
+          'relative z-10 h-[88%] w-auto max-w-[90%] object-contain',
+          'relative z-10 h-[88%] w-auto flex-none',
         )}
       </div>
     );
@@ -152,14 +133,13 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   // compact 'row'
   return (
     <div
-      style={tileStyle}
-      className={`relative flex-none w-[88px] h-[96px] rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-2 overflow-hidden ${
-        product.out ? 'grayscale opacity-55' : ''
+      className={`relative flex-none w-[88px] h-[96px] rounded-[12px] bg-white border border-[var(--border-hairline)] flex items-center justify-center p-1.5 overflow-hidden ${
+        product.out ? 'grayscale opacity-50' : ''
       }`}
     >
       {renderBottle(
-        'relative z-10 max-w-full max-h-[86%] object-contain',
-        'relative z-10 w-11 h-[74px] flex-none',
+        'relative z-10 max-w-[90%] max-h-[88%] object-contain',
+        'relative z-10 w-11 h-[78px] flex-none',
       )}
     </div>
   );

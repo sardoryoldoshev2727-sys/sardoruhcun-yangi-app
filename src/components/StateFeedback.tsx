@@ -64,7 +64,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
     {(actionLabel || secondaryActionLabel) && (
       <div className="w-full max-w-xs flex flex-col gap-2 pt-1">
         {actionLabel && onAction && (
-          <PillButton level="primary" size="md" fullWidth onClick={onAction}>
+          <PillButton level="outline" size="md" fullWidth onClick={onAction}>
             {actionLabel}
           </PillButton>
         )}
@@ -99,7 +99,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
     <p className="text-[15px] font-medium text-[var(--text-primary)] break-words">
       {title}
     </p>
-    <PillButton level="primary" size="md" onClick={onRetry}>
+    <PillButton level="outline" size="md" onClick={onRetry}>
       <RotateCcw className="w-[18px] h-[18px]" strokeWidth={1.5} />
       <span>{retryLabel}</span>
     </PillButton>
