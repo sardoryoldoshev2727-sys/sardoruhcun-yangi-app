@@ -55,7 +55,7 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
       }`}
     >
       {/* Square pure-white photo tile (product fills 88% height, crisp, zero grey overlay) */}
-      <div className="relative aspect-square w-full rounded-[12px] bg-white overflow-hidden flex items-center justify-center p-1.5 border border-[var(--border-hairline)]">
+      <div className="relative aspect-square w-full rounded-[12px] bg-white overflow-hidden flex items-center justify-center p-0 border border-[var(--border-hairline)]">
         {showPhoto ? (
           <img
             src={product.photo}
@@ -69,12 +69,12 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
                 setImgFailed(true);
               }
             }}
-            className={`h-[88%] w-auto max-w-[90%] object-contain ${
+            className={`h-full w-full object-contain scale-[1.12] ${
               product.out ? 'grayscale opacity-50' : ''
             }`}
           />
         ) : (
-          <div className={`h-[88%] flex items-center justify-center ${product.out ? 'grayscale opacity-50' : ''}`}>
+          <div className={`h-[90%] flex items-center justify-center ${product.out ? 'grayscale opacity-50' : ''}`}>
             <BottleSvg product={product} color={color} className="h-full w-auto" />
           </div>
         )}
@@ -113,32 +113,34 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
       </div>
 
       {/* Product Name (2 lines max, 14/500) */}
-      <h3 className="mt-2.5 text-[14px] font-medium leading-snug text-[var(--text-primary)] line-clamp-2 min-h-[2.45rem] break-words">
+      <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-[var(--text-primary)] line-clamp-2 break-words">
         {displayName}
       </h3>
 
       {/* Volume + Box Size (12px muted) */}
-      <div className="mt-0.5 text-[12px] font-normal text-[var(--text-muted)] tabular-nums truncate">
+      <div className="mt-0.5 text-[12.5px] font-medium text-[var(--text-secondary)] tabular-nums truncate">
         {product.vol} · {t.boxMetaLine(product.blk)}
       </div>
 
       {/* Price + add control (outside the photo, Yandex Lavka style) */}
-      <div className="mt-auto pt-2 flex items-center justify-between gap-2 min-h-[44px]">
+      <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 min-h-[44px]">
         {product.out ? (
-          <div className="text-[14px] font-medium text-[var(--text-muted)]">
-            {t.outOfStock}
-          </div>
-        ) : qty > 0 ? null : (
-          <div className="text-[16px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-tight">
+          <div className="text-[18px] font-bold text-[var(--text-muted)] tabular-nums whitespace-nowrap leading-tight">
             {formatNumberThin(effPrice)}{' '}
-            <span className="text-[12px] font-normal text-[var(--text-muted)]">so&apos;m</span>
+            <span className="text-[12px] font-medium">so&apos;m</span>
+          </div>
+        ) : (
+          <div className="text-[18px] font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-tight">
+            {formatNumberThin(effPrice)}{' '}
+            <span className="text-[12px] font-medium text-[var(--text-secondary)]">so&apos;m</span>
           </div>
         )}
+        <div className="basis-full h-0" />
         {/* "+" morphs into a full-width stepper */}
         <div
           data-coach={coachAdd ? 'cat' : undefined}
           onClick={(e) => e.stopPropagation()}
-          className={qty > 0 && !product.out ? "w-full" : "shrink-0"}
+          className="w-full"
         >
           {product.out ? (
             <button
@@ -146,22 +148,19 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
               disabled
               aria-disabled="true"
               aria-label={t.outOfStock}
-              className="w-11 h-11 flex items-center justify-center cursor-not-allowed"
+              className="w-full h-10 rounded-full bg-[#F5F1EE] text-[#A1A1AA] border border-[var(--border-hairline)] flex items-center justify-center text-[14px] font-semibold cursor-not-allowed"
             >
-              <span className="w-10 h-10 rounded-full bg-[#F5F1EE] text-[#A1A1AA] border border-[var(--border-hairline)] flex items-center justify-center">
-                <Plus className="w-[18px] h-[18px]" strokeWidth={2} />
-              </span>
+              {t.outOfStock}
             </button>
           ) : qty === 0 ? (
             <button
               type="button"
               aria-label={t.addToCart}
               onClick={() => updateQty(product.id, 1)}
-              className="w-11 h-11 flex items-center justify-center"
+              className="w-full h-10 rounded-full buy-green-btn text-white flex items-center justify-center gap-1.5 text-[14px] font-bold"
             >
-              <span className="w-10 h-10 rounded-full buy-green-btn text-white flex items-center justify-center">
-                <Plus className="w-[18px] h-[18px]" strokeWidth={2.25} />
-              </span>
+              <Plus className="w-[18px] h-[18px]" strokeWidth={2.5} />
+              Savatga
             </button>
           ) : (
             <div className="h-10 w-full rounded-full buy-green-btn text-white flex items-center justify-between px-0.5">
@@ -177,7 +176,7 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
                 type="button"
                 aria-label={`${qty} ${t.boxUnit}`}
                 onClick={() => setSheet({ type: 'quickQty', id: product.id })}
-                className="flex-1 h-10 px-0.5 text-center text-[13px] font-semibold tabular-nums flex items-center justify-center"
+                className="flex-1 h-10 px-0.5 text-center text-[15px] font-bold tabular-nums flex items-center justify-center"
               >
                 <RollingNumber value={qty} />
               </button>

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   html {

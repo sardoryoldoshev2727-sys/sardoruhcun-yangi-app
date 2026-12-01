@@ -919,16 +919,16 @@ export const AppShell: React.FC = () => {
                     key={id}
                     type="button"
                     onClick={() => goTab(id, null, { reset: true })}
-                    className={`relative min-h-[56px] flex flex-col items-center justify-center gap-1 px-1 text-[11px] transition-colors duration-150 ${
+                    className={`relative min-h-[56px] flex flex-col items-center justify-center gap-1 px-1 text-[12px] transition-colors duration-150 ${
                       active
-                        ? 'text-[var(--anor-text)] font-medium'
-                        : 'text-[var(--text-muted)] font-normal'
+                        ? 'text-[var(--anor-text)] font-bold'
+                        : 'text-[var(--text-primary)] opacity-80 font-semibold'
                     }`}
                   >
                     {active && (
                       <span className="absolute top-0 w-8 h-[2.5px] rounded-b bg-[var(--anor)]" />
                     )}
-                    <Icon className="w-6 h-6 flex-none" strokeWidth={1.75} />
+                    <Icon className="w-[26px] h-[26px] flex-none" strokeWidth={2} />
                     <span className="truncate max-w-full leading-none">{label}</span>
                     {badge > 0 ? (
                       <span className="absolute top-1 left-[calc(50%+6px)] min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--anor)] text-white text-[11px] font-semibold flex items-center justify-center border-2 border-[var(--bg-card)] tabular-nums">
