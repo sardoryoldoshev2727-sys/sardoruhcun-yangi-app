@@ -31,8 +31,13 @@ export const BottleSvg: React.FC<{ product: Product; color: string; className?: 
         <>
           <rect x="26.5" y="6" width="11" height="7" rx="2.5" fill="#D97706" />
           <rect x="25" y="11" width="14" height="3" rx="1.5" fill="#B45309" />
-          <circle cx="32" cy="40" r="22" fill={color} />
-          <rect x="12" y="34" width="40" height="12" rx="3" fill="#FFFFFF" opacity="0.94" />
+          {/* Small squat bottle (bombacha) — not a circle, which read as a "no entry" sign */}
+          <path
+            d="M27 14h10l3 6c3 2.5 5 5.5 5 10v28a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6V30c0-4.5 2-7.5 5-10z"
+            fill={color}
+          />
+          <rect x="19" y="36" width="26" height="13" rx="2" fill="#FFFFFF" opacity="0.94" />
+          <rect x="19" y="41" width="26" height="3.5" fill={color} opacity="0.18" />
         </>
       )}
 

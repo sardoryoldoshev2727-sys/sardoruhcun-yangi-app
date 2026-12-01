@@ -422,11 +422,20 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <img
-                src={currentSlide.src}
-                alt={currentStory.title}
-                className="w-full h-full object-cover"
-              />
+              <div className="relative w-full h-full overflow-hidden bg-black">
+                {/* Blurred fill behind, so landscape art is never cropped */}
+                <img
+                  src={currentSlide.src}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-70"
+                />
+                <img
+                  src={currentSlide.src}
+                  alt={currentStory.title}
+                  className="relative w-full h-full object-contain"
+                />
+              </div>
             )}
           </motion.div>
         </AnimatePresence>
