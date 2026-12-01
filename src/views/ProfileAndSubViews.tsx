@@ -32,6 +32,7 @@ import { LOGO } from '../api';
 import { ProductCard } from '../components/ProductCard';
 import { ProductVisual } from '../components/ProductVisual';
 import { ProfitCalculatorCard } from '../components/ProfitCalculatorCard';
+import { SavingsCard } from '../components/SavingsCard';
 import { CatalogSkeleton, ListRowsSkeleton, ReportSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
 import { PillButton, TweenSom } from '../components/V4Primitives';
@@ -107,6 +108,8 @@ export const ProfileView: React.FC = () => {
       <p className="text-[11px] text-[var(--text-muted)] px-1">
         {t.loyaltyInfoNote}
       </p>
+
+      <SavingsCard variant="full" />
 
       {/* Global Shop Markup % Setting */}
       <div className="v4-card p-4 space-y-2.5">

@@ -5,7 +5,6 @@ import {
   BookmarkCheck,
   Check,
   Delete,
-  Heart,
   Lock,
   Minus,
   Package,
@@ -20,18 +19,14 @@ import {
 import { useStore } from '../context/StoreContext';
 import { getDayLabel, getProductName, getSlotLabel } from '../i18n';
 import {
-  computeBottleProfit,
-  computeRecommendedShelfPrice,
   computeShelfNeed,
   formatSom,
-  getStockInfo,
   isShelfItemLow,
   shortName,
 } from '../utils/catalog';
 import { DEVICE_PIN_MAX_TOTAL, getDevicePin } from '../utils/devicePin';
-import { CartStepper } from './ProductCard';
+import { ProductBottomSheet } from './catalog/ProductBottomSheet';
 import { ProductVisual } from './ProductVisual';
-import { ProfitCalculatorCard } from './ProfitCalculatorCard';
 import { PillButton, RollingNumber } from './V4Primitives';
 
 const QUICK_PRESETS = [1, 2, 3, 5, 10, 15, 20, 25];
@@ -123,8 +118,6 @@ export const SheetsAndModals: React.FC = () => {
     cart,
     shelf,
     shelfPrevStocks,
-    markupPct,
-    refillById,
     products,
     productsById,
     checkoutQuote,
@@ -135,7 +128,6 @@ export const SheetsAndModals: React.FC = () => {
     t,
     submittingOrder,
     inShelf,
-    isFavorite,
     getShelfNorm,
     getShelfStock,
     getShelfLoose,
@@ -145,10 +137,8 @@ export const SheetsAndModals: React.FC = () => {
     goTab,
     guideOpen,
     closeGuide,
-    toggleFavorite,
     addShelfItem,
     removeShelfItem,
-    updateQty,
     setExactQty,
     clearCart,
     placeOrder,
@@ -262,9 +252,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-sm bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
 
@@ -456,9 +446,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 max-h-[88dvh] overflow-y-auto border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 max-h-[88dvh] overflow-y-auto border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
 
@@ -576,207 +566,9 @@ export const SheetsAndModals: React.FC = () => {
         );
       })()}
 
-      {sheet?.type === 'prod' && (() => {
-        const product = productsById[sheet.id];
-        if (!product) return null;
-        const fav = isFavorite(product.id);
-        const onShelf = inShelf(product.id);
-        const st = getStockInfo(product, shelf, lang, refillById[product.id]);
-        const qty = cart[product.id] || 0;
-        const displayName = getProductName(product, lang);
-        const stockColor =
-          st.cls === 'crit'
-            ? 'text-[var(--anor-text)]'
-            : st.cls === 'warn'
-              ? 'text-[var(--warning)]'
-              : 'text-[var(--text-secondary)]';
-        const stockBarBg =
-          st.cls === 'crit'
-            ? 'bg-[var(--anor)]'
-            : st.cls === 'warn'
-              ? 'bg-[var(--warning)]'
-              : 'bg-[var(--ink-fill)]';
-
-        return (
-          <motion.div
-            key="prodSheet"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            onClick={dismiss}
-            className="fixed inset-0 z-50 bg-black/45 flex items-end md:items-center justify-center"
-          >
-            <motion.div
-              initial={{ y: '100%', opacity: 0.92 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 max-h-[90dvh] overflow-y-auto border-t md:border border-[var(--border-hairline)] space-y-4"
-            >
-              <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto md:hidden" />
-
-              <div className="relative">
-                <ProductVisual product={product} size="large" />
-                <button
-                  type="button"
-                  aria-label={t.closeLabel}
-                  onClick={dismiss}
-                  className="absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-[var(--bg-card)]/90 border border-[var(--border-hairline)] text-[var(--text-secondary)] flex items-center justify-center"
-                >
-                  <X className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="text-xl font-semibold text-[var(--text-primary)] leading-snug break-words">
-                    {displayName}
-                  </h3>
-                  <p className="text-xs font-normal text-[var(--text-muted)] mt-1">
-                    {product.vol}
-                    {product.out ? ` · ${t.outOfStock}` : ''}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onShelf) {
-                        setSheet({ type: 'confirmRemoveShelf', id: product.id, returnToProd: true });
-                      } else {
-                        addShelfItem(product.id);
-                      }
-                    }}
-                    className="min-h-[44px] -my-1 inline-flex items-center"
-                  >
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
-                        onShelf
-                          ? 'bg-[var(--anor-soft)] text-[var(--anor-text)]'
-                          : 'border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {onShelf ? (
-                        <Check className="w-3.5 h-3.5 flex-none" strokeWidth={1.75} />
-                      ) : (
-                        <Plus className="w-3.5 h-3.5 flex-none" strokeWidth={1.75} />
-                      )}
-                      <span>{onShelf ? t.shelfRemoveAction : t.shelfAddAction}</span>
-                    </span>
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  aria-label={fav ? t.favoriteRemoveLabel : t.favoriteAddLabel}
-                  onClick={() => toggleFavorite(product.id)}
-                  className="w-11 h-11 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-raised)] flex items-center justify-center flex-none"
-                >
-                  <Heart
-                    className={`w-[18px] h-[18px] ${
-                      fav
-                        ? 'fill-[var(--anor-text)] text-[var(--anor-text)]'
-                        : 'text-[var(--text-muted)]'
-                    }`}
-                    strokeWidth={1.5}
-                  />
-                </button>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between text-xs font-medium mb-1">
-                  <span className={stockColor}>{st.txt}</span>
-                  {st.sub && <span className="text-[var(--text-muted)]">{st.sub}</span>}
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-[width] duration-200 ease-out ${stockBarBg}`}
-                    style={{ width: `${st.pct}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Green Profit Callout & Honest Trust Lines */}
-              {!product.out && (
-                <div className="rounded-[12px] bg-[var(--success-soft)] px-3.5 py-2.5 space-y-1">
-                  <div className="text-xs sm:text-sm font-medium text-[var(--success)] tabular-nums">
-                    {t.productSheetProfitCallout(
-                      formatSom(computeRecommendedShelfPrice(product, markupPct)),
-                      formatSom(computeBottleProfit(product, markupPct)),
-                    )}
-                  </div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">
-                    {t.trustFreeDelivery} · {t.trustBoxPriceMeta(product.blk)}
-                  </div>
-                </div>
-              )}
-
-              <div className="divide-y divide-[var(--border-hairline)] text-sm">
-                {[
-                  [`1 ${t.boxUnit}`, `${product.blk} ${t.pieceUnit}`],
-                  [lang === 'ru' ? 'Цена за коробку' : 'Quti narxi', formatSom(product.box)],
-                  [lang === 'ru' ? 'Цена за штуку' : 'Donasi', formatSom(product.one)],
-                  [lang === 'ru' ? 'Хранение' : 'Saqlash', '+2…+25 °C'],
-                ].map(([label, val]) => (
-                  <div key={label} className="flex items-center justify-between py-2">
-                    <span className="text-[var(--text-secondary)]">{label}</span>
-                    <strong className="font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
-                      {val}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-
-              {/* Embedded Profit Calculator ('Foyda kalkulyatori') */}
-              <ProfitCalculatorCard product={product} compact />
-
-              {!product.out && (
-                <div className="flex items-center gap-2 flex-wrap">
-                  {[2, 5, 10].map((bulk) => (
-                    <button
-                      key={bulk}
-                      type="button"
-                      onClick={() => updateQty(product.id, bulk)}
-                      className="min-h-[44px] px-4 rounded-full bg-[var(--bg-raised)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] tabular-nums transition-colors duration-150"
-                    >
-                      +{bulk} {t.boxUnit}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border-hairline)]">
-                <div className="tabular-nums">
-                  <span className="block text-xs text-[var(--text-muted)]">
-                    {qty} {t.boxUnit}
-                  </span>
-                  <strong className="text-xl font-semibold text-[var(--text-primary)] whitespace-nowrap">
-                    {formatSom(product.box * qty)}
-                  </strong>
-                </div>
-                <CartStepper product={product} />
-              </div>
-
-              {qty > 0 ? (
-                <PillButton
-                  level="buy"
-                  size="lg"
-                  fullWidth
-                  onClick={() => {
-                    setSheet(null);
-                    goTab('cart');
-                  }}
-                >
-                  {t.goToCartBtn}
-                </PillButton>
-              ) : (
-                <PillButton level="outline" size="lg" fullWidth onClick={dismiss}>
-                  {t.closeLabel}
-                </PillButton>
-              )}
-            </motion.div>
-          </motion.div>
-        );
-      })()}
+      {sheet?.type === 'prod' && productsById[sheet.id] && (
+        <ProductBottomSheet product={productsById[sheet.id]} onDismiss={dismiss} />
+      )}
 
       {sheet?.type === 'pick' && (() => {
         const available = products.filter((p) => !inShelf(p.id));
@@ -794,9 +586,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 max-h-[85dvh] overflow-y-auto border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 max-h-[85dvh] overflow-y-auto border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
               <div className="flex items-center justify-between mb-3">
@@ -858,9 +650,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
               <div className="flex items-start justify-between gap-2 mb-3">
@@ -948,9 +740,9 @@ export const SheetsAndModals: React.FC = () => {
             initial={{ y: '100%', opacity: 0.92 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100%', opacity: 0.85 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 border-t md:border border-[var(--border-hairline)] space-y-4"
+            className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 border-t md:border border-[var(--border-hairline)] space-y-4 shadow-xl"
           >
             <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto md:hidden" />
             <div className="flex items-start justify-between gap-2">
@@ -1097,9 +889,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-6 border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-6 border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
               <div className="text-center">
@@ -1266,9 +1058,9 @@ export const SheetsAndModals: React.FC = () => {
               initial={{ y: '100%', opacity: 0.92 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0.85 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-4 pb-6 max-h-[90dvh] flex flex-col border-t md:border border-[var(--border-hairline)]"
+              className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-4 pb-6 max-h-[90dvh] flex flex-col border-t md:border border-[var(--border-hairline)] shadow-xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto mb-3 md:hidden" />
 
@@ -1490,7 +1282,7 @@ export const SheetsAndModals: React.FC = () => {
             initial={{ y: '100%', opacity: 0.94 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100%', opacity: 0.85 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => {
               guideTouchStartX.current = e.touches[0]?.clientX ?? null;
@@ -1508,7 +1300,7 @@ export const SheetsAndModals: React.FC = () => {
                 }
               }
             }}
-            className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[20px] md:rounded-[20px] p-5 pb-6 border-t md:border border-[var(--border-hairline)] space-y-4"
+            className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] p-5 pb-6 border-t md:border border-[var(--border-hairline)] space-y-4 shadow-xl"
           >
             <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto md:hidden" />
 

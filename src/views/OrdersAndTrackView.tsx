@@ -63,6 +63,21 @@ function statusMeta(status: OrderStatus) {
   }
 }
 
+function getFourStepIndex(status: OrderStatus): number {
+  switch (status) {
+    case 'Yuborildi':
+      return 0;
+    case 'Tasdiqlandi':
+      return 1;
+    case "Yo'lda":
+      return 2;
+    case 'Yetkazildi':
+      return 3;
+    default:
+      return -1;
+  }
+}
+
 function getFiveStepIndex(status: OrderStatus): number {
   switch (status) {
     case 'Yuborildi':
@@ -83,7 +98,7 @@ const MiniHorizontalSteps: React.FC<{
   labels: string[];
   lang: Lang;
 }> = ({ status, labels, lang }) => {
-  const activeIdx = getFiveStepIndex(status);
+  const activeIdx = getFourStepIndex(status);
   const allDone = status === 'Yetkazildi';
   const isCancelled = status === 'Bekor qilindi';
 
@@ -98,8 +113,8 @@ const MiniHorizontalSteps: React.FC<{
 
   return (
     <div className="mb-3 pt-1">
-      <div className="grid grid-cols-5 gap-1 items-start">
-        {labels.slice(0, 5).map((label, idx) => {
+      <div className="grid grid-cols-4 gap-1 items-start">
+        {labels.slice(0, 4).map((label, idx) => {
           const isDone = allDone ? idx <= activeIdx : idx < activeIdx;
           const isActive = !allDone && idx === activeIdx;
 
@@ -119,7 +134,7 @@ const MiniHorizontalSteps: React.FC<{
 
           return (
             <div key={label} className="relative flex flex-col items-center">
-              {idx < 4 && (
+              {idx < 3 && (
                 <span
                   aria-hidden="true"
                   className={`absolute top-2 left-1/2 w-full h-0.5 ${lineClass}`}
@@ -334,6 +349,35 @@ export const OrdersView: React.FC = () => {
                     labels={t.miniStepsShort}
                     lang={lang}
                   />
+
+                  {heroOrder.status === "Yo'lda" && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-[12px] bg-[var(--bg-raised)] border border-[var(--border-hairline)] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                    >
+                      <div className="min-w-0 flex items-center gap-2">
+                        <span className="w-7 h-7 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] font-semibold flex items-center justify-center flex-none">
+                          A
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-medium text-[var(--text-primary)] truncate">
+                            Akmal · {t.etaShortLabel}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)] tabular-nums truncate">
+                            +998 90 123 45 45
+                          </div>
+                        </div>
+                      </div>
+                      <a
+                        href="tel:+998901234545"
+                        aria-label={t.driverCallLabel}
+                        className="min-h-[36px] px-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--anor-text)] font-medium inline-flex items-center gap-1 flex-none whitespace-nowrap"
+                      >
+                        <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
+                        <span>{t.driverCallLabel}</span>
+                      </a>
+                    </div>
+                  )}
 
                   <div className="flex gap-2 overflow-x-auto no-scrollbar">
                     {heroOrder.items.slice(0, 4).map((it) => {

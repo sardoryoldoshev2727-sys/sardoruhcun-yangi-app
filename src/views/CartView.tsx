@@ -55,23 +55,18 @@ export const CartView: React.FC = () => {
   if (ids.length === 0) {
     const totalShelfNeed = shelf.reduce((sum, s) => sum + getShelfNeed(s[0]), 0);
     const lastDelivered = getLastDeliveredOrder(orders);
-    const primaryLabel =
+    const secondaryLabel =
       totalShelfNeed > 0
         ? t.shelfNeedAddBtn(totalShelfNeed)
         : lastDelivered
           ? t.repeatLastOrder
-          : t.goToCatalog;
-    const handlePrimary = () => {
-      if (totalShelfNeed > 0) {
-        fillShelfNeedsToCart(false);
-        return;
-      }
-      if (lastDelivered) {
-        repeatLastOrder();
-        return;
-      }
-      goTab('cat');
-    };
+          : undefined;
+    const handleSecondary =
+      totalShelfNeed > 0
+        ? () => fillShelfNeedsToCart(false)
+        : lastDelivered
+          ? () => repeatLastOrder()
+          : undefined;
 
     return (
       <div className="max-w-sm mx-auto pt-2">
@@ -79,10 +74,10 @@ export const CartView: React.FC = () => {
           variant="cart"
           title={t.emptyCartTitle}
           subtitle={t.emptyCartSub}
-          actionLabel={primaryLabel}
-          onAction={handlePrimary}
-          secondaryActionLabel={primaryLabel !== t.goToCatalog ? t.goToCatalog : undefined}
-          onSecondaryAction={primaryLabel !== t.goToCatalog ? () => goTab('cat') : undefined}
+          actionLabel={t.goToCatalog}
+          onAction={() => goTab('cat')}
+          secondaryActionLabel={secondaryLabel}
+          onSecondaryAction={handleSecondary}
         />
       </div>
     );
@@ -309,7 +304,7 @@ export const CartView: React.FC = () => {
       </div>
 
       {/* Always-visible Sticky Bottom Checkout Bar (never blocks checkout, Green purchase CTA) */}
-      <div className="sticky bottom-0 -mx-3 md:-mx-6 px-4 md:px-6 py-3 bg-[var(--bg-card)] border-t border-[var(--border-hairline)] z-20">
+      <div className="sticky bottom-0 -mx-4 md:-mx-6 px-4 md:px-6 py-3 bg-[var(--bg-card)] border-t border-[var(--border-hairline)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-20">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <span className="block text-[11px] sm:text-xs font-normal text-[var(--text-muted)] leading-tight tabular-nums">

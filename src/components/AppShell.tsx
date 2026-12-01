@@ -14,17 +14,14 @@ import {
   Home,
   Info,
   LayoutGrid,
-  List,
   Lock,
   MessageCircle,
-  Mic,
   Minus,
   Moon,
   Phone,
   Plus,
   RefreshCw,
   Repeat,
-  Search,
   ShoppingCart,
   Star,
   Sun,
@@ -36,11 +33,10 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { LOGO } from '../api';
-import { getCategoryLabel, getProductName } from '../i18n';
+import { getProductName } from '../i18n';
 import { syncTelegramBackButton, triggerHaptic } from '../telegram';
 import type { TabId, ToastItem } from '../types';
 import {
-  CATALOG_CHIPS,
   formatSom,
   getPromoBoxPrice,
 } from '../utils/catalog';
@@ -104,15 +100,12 @@ export const AppShell: React.FC = () => {
   const {
     tab,
     page,
-    cat,
-    viewMode,
     navDirection,
     cart,
     products,
     productsById,
     checkoutQuote,
     discountNudge,
-    searchQuery,
     monthTotal,
     cartCount,
     unreadNotifCount,
@@ -136,73 +129,16 @@ export const AppShell: React.FC = () => {
     dismissCoach,
     goTab,
     openPage,
-    setCat,
-    setViewMode,
-    setSearchQuery,
     setSheet,
     toggleTheme,
     updateQty,
-    showToast,
     dismissToast,
   } = useStore();
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const prevCartCountRef = useRef(cartCount);
   const [showToTop, setShowToTop] = useState(false);
   const [pillBumpKey, setPillBumpKey] = useState(0);
-  const [listeningVoice, setListeningVoice] = useState(false);
-
-  const handleVoiceSearch = () => {
-    const w = window as unknown as {
-      SpeechRecognition?: new () => {
-        lang: string;
-        interimResults: boolean;
-        maxAlternatives: number;
-        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-        onerror: (() => void) | null;
-        onend: (() => void) | null;
-        start: () => void;
-      };
-      webkitSpeechRecognition?: new () => {
-        lang: string;
-        interimResults: boolean;
-        maxAlternatives: number;
-        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-        onerror: (() => void) | null;
-        onend: (() => void) | null;
-        start: () => void;
-      };
-    };
-    const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!SR) {
-      searchInputRef.current?.focus();
-      showToast({
-        icon: 'info',
-        title: t.voiceSearchLabel,
-        text: t.voiceUnsupportedSnack,
-        tone: 'warn',
-      });
-      return;
-    }
-    try {
-      const rec = new SR();
-      rec.lang = lang === 'ru' ? 'ru-RU' : 'uz-UZ';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      setListeningVoice(true);
-      rec.onresult = (ev) => {
-        const text = ev.results?.[0]?.[0]?.transcript?.trim();
-        if (text) setSearchQuery(text);
-      };
-      rec.onerror = () => setListeningVoice(false);
-      rec.onend = () => setListeningVoice(false);
-      rec.start();
-    } catch {
-      setListeningVoice(false);
-      searchInputRef.current?.focus();
-    }
-  };
 
   useEffect(() => {
     if (cartCount > prevCartCountRef.current) {
@@ -270,8 +206,6 @@ export const AppShell: React.FC = () => {
     { id: 'me', label: t.navProfile, icon: User, pushedPage: 'me' },
   ];
 
-  const showCatalogStrip = !page && tab === 'cat';
-
   const { discountPct, discountAmount, total: discountedTotal } = checkoutQuote;
   const showFloatingCartPill =
     !page && (tab === 'home' || tab === 'cat' || tab === 'shelf') && cartCount > 0;
@@ -286,11 +220,15 @@ export const AppShell: React.FC = () => {
       )
     : t.discountNudgeMax(discountNudge.currentPct);
 
-  const floatingCartTierText = t.cartBarTierStatus(
-    discountPct,
-    discountNudge.nextTier?.pct ?? null,
-    formatSom(discountNudge.amountNeeded),
-  );
+  const floatingCartTierText = discountNudge.nextTier
+    ? lang === 'ru'
+      ? `Ещё ${formatSom(discountNudge.amountNeeded)} — ${discountNudge.nextTier.pct}%`
+      : `Yana ${formatSom(discountNudge.amountNeeded)} — ${discountNudge.nextTier.pct}%`
+    : t.cartBarTierStatus(
+        discountPct,
+        null,
+        formatSom(discountNudge.amountNeeded),
+      );
 
   const themeToggleBtn = (
     <button
@@ -652,7 +590,7 @@ export const AppShell: React.FC = () => {
       ? { initial: { opacity: 0, x: 16 }, animate: { opacity: 1, x: 0 }, duration: 0.3 }
       : navDirection === 'back'
         ? { initial: { opacity: 0, x: -16 }, animate: { opacity: 1, x: 0 }, duration: 0.3 }
-        : { initial: { opacity: 0 }, animate: { opacity: 1 }, duration: 0.2 };
+        : { initial: { opacity: 0 }, animate: { opacity: 1 }, duration: 0.18 };
 
   const toastToneClass =
     toast?.tone === 'warn'
@@ -763,92 +701,13 @@ export const AppShell: React.FC = () => {
               {renderTopBar()}
             </header>
 
-            {/* STRICT 2-ROW Catalog Control Strip */}
-            {showCatalogStrip && (
-              <div className="bg-[var(--bg-app)] border-b border-[var(--border-hairline)] px-3 py-2.5 flex-none z-10">
-                {/* Row 1: Search bar + inline view-mode toggle */}
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 flex items-center gap-2 min-h-[44px] px-3.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-hairline)] focus-within:border-[var(--anor)]">
-                    <Search className="w-[18px] h-[18px] text-[var(--text-muted)] flex-none" strokeWidth={1.5} />
-                    <input
-                      ref={searchInputRef}
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={t.searchPlaceholder}
-                      className="flex-1 min-w-0 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        aria-label={t.clearLabel}
-                        onClick={() => setSearchQuery('')}
-                        className="w-11 h-11 flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                      >
-                        <X className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      aria-label={listeningVoice ? t.voiceListeningLabel : t.voiceSearchLabel}
-                      onClick={handleVoiceSearch}
-                      className={`w-11 h-11 -mr-2.5 rounded-full flex items-center justify-center transition-colors ${
-                        listeningVoice
-                          ? 'bg-[var(--anor-soft)] text-[var(--anor-text)]'
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      <Mic className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={viewMode === 'grid' ? t.listMode : t.gridMode}
-                    onClick={() => setViewMode(viewMode === 'grid' ? 'row' : 'grid')}
-                    className="w-11 h-11 rounded-full bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center flex-none"
-                  >
-                    {viewMode === 'grid' ? (
-                      <List className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                    ) : (
-                      <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                    )}
-                  </button>
-                </div>
-
-                {/* Row 2: 6 single-level filter chips (selected = ink fill) */}
-                <div className="flex gap-2 overflow-x-auto no-scrollbar mt-2 -mx-3 px-3">
-                  {CATALOG_CHIPS.map((c) => {
-                    const active = c === cat;
-                    return (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => setCat(c)}
-                        className={`flex-none min-h-[44px] px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border inline-flex items-center gap-1.5 transition-colors duration-150 ${
-                          active
-                            ? 'bg-[var(--ink-fill)] text-[var(--ink-text)] border-[var(--ink-fill)]'
-                            : 'bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-hairline)]'
-                        }`}
-                      >
-                        {c === 'Javonim' && (
-                          <BookmarkCheck className="w-3.5 h-3.5 flex-none" strokeWidth={1.5} />
-                        )}
-                        {c === 'Yoqqanlar' && (
-                          <Heart className="w-3.5 h-3.5 flex-none" strokeWidth={1.5} />
-                        )}
-                        <span>{getCategoryLabel(c, lang)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
             {/* Scrollable Content */}
             <main
               ref={scrollRef}
               onScroll={handleScroll}
-              className={`flex-1 overflow-y-auto overflow-x-hidden no-scrollbar px-3 md:px-6 pt-4 ${
+              className={`flex-1 overflow-y-auto overflow-x-hidden no-scrollbar px-4 md:px-6 ${
+                !page && tab === 'cat' ? 'pt-0' : 'pt-4'
+              } ${
                 showFloatingCartPill
                   ? 'pb-[calc(176px+env(safe-area-inset-bottom))] md:pb-24 xl:pb-8'
                   : tab === 'cart'
@@ -891,39 +750,32 @@ export const AppShell: React.FC = () => {
               </button>
             )}
 
-            {/* Floating Green Purchase Path Cart Bar (mobile/tablet on Home/Catalog/Promo) */}
+            {/* Floating Green Purchase Path Cart Bar (mobile/tablet on Home/Catalog/Shelf) */}
             <AnimatePresence>
               {showFloatingCartPill && (
                 <motion.div
                   key="floatingCartPill"
-                  initial={{ y: 20, opacity: 0, scale: 0.96 }}
+                  initial={{ y: 24, opacity: 0, scale: 0.97 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
-                  exit={{ y: 20, opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-                  className="xl:hidden absolute left-3 right-3 bottom-[calc(74px+env(safe-area-inset-bottom))] md:bottom-4 z-20 flex justify-center pointer-events-none"
+                  exit={{ y: 24, opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                  className="xl:hidden absolute left-4 right-4 bottom-[calc(74px+env(safe-area-inset-bottom))] md:bottom-4 z-20 flex justify-center pointer-events-none"
                 >
                   <motion.button
                     key={pillBumpKey}
                     type="button"
                     initial={pillBumpKey > 0 ? { scale: 1 } : false}
-                    animate={pillBumpKey > 0 ? { scale: [1, 1.04, 1] } : { scale: 1 }}
-                    transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                    animate={pillBumpKey > 0 ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+                    transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
                     onClick={() => goTab('cart')}
-                    className="relative overflow-hidden pointer-events-auto w-full max-w-md h-14 px-3.5 rounded-full buy-green-btn text-white flex items-center gap-3 transition-transform duration-150 active:scale-[0.98]"
+                    className="relative overflow-hidden pointer-events-auto w-full max-w-md min-h-[56px] px-3.5 py-2 rounded-[16px] buy-green-btn shadow-lg text-white flex items-center gap-3 transition-transform duration-150 active:scale-[0.97]"
                   >
-                    {pillBumpKey > 0 && (
-                      <span
-                        key={`bar-shine-${pillBumpKey}`}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 left-0 w-16 animate-green-shine"
-                      />
-                    )}
                     <span className="relative z-10 min-w-[28px] h-7 px-2 rounded-full bg-white text-[#15803D] text-xs font-semibold flex items-center justify-center tabular-nums flex-none">
                       {cartCount}
                     </span>
 
                     <div className="relative z-10 flex-1 min-w-0 text-left">
-                      <div className="text-sm sm:text-base font-semibold text-white leading-tight whitespace-nowrap truncate">
+                      <div className="text-[15px] sm:text-base font-semibold text-white leading-tight whitespace-nowrap truncate">
                         <TweenSom value={discountedTotal} />
                       </div>
                       <div className="text-[11px] text-white/90 leading-tight truncate tabular-nums">
@@ -931,9 +783,9 @@ export const AppShell: React.FC = () => {
                       </div>
                     </div>
 
-                    <span className="relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-white whitespace-nowrap flex-none pl-1">
+                    <span className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] bg-white/15 text-[13px] font-semibold text-white whitespace-nowrap flex-none">
                       <span>{t.cartLabel}</span>
-                      <ArrowRight className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                     </span>
                   </motion.button>
                 </motion.div>
@@ -1037,7 +889,7 @@ export const AppShell: React.FC = () => {
                     key={id}
                     type="button"
                     onClick={() => goTab(id, null, { reset: true })}
-                    className={`relative min-h-[56px] flex flex-col items-center justify-center gap-1 px-1 text-xs transition-colors duration-150 ${
+                    className={`relative min-h-[56px] flex flex-col items-center justify-center gap-1 px-1 text-[11px] transition-colors duration-150 ${
                       active
                         ? 'text-[var(--anor-text)] font-medium'
                         : 'text-[var(--text-muted)] font-normal'
@@ -1046,7 +898,7 @@ export const AppShell: React.FC = () => {
                     {active && (
                       <span className="absolute top-0 w-8 h-[2.5px] rounded-b bg-[var(--anor)]" />
                     )}
-                    <Icon className="w-[18px] h-[18px] flex-none" strokeWidth={1.5} />
+                    <Icon className="w-6 h-6 flex-none" strokeWidth={1.75} />
                     <span className="truncate max-w-full leading-none">{label}</span>
                     {badge > 0 && (
                       <span className="absolute top-1 left-[calc(50%+6px)] min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--anor)] text-white text-[11px] font-semibold flex items-center justify-center border-2 border-[var(--bg-card)] tabular-nums">

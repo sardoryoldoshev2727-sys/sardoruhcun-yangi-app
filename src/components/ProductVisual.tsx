@@ -58,28 +58,37 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   tileBg,
 }) => {
   const color = getFlavorColor(product);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
+    setImgLoaded(false);
     setImgFailed(false);
   }, [product.id, product.photo]);
 
   const showPhoto = Boolean(product.photo) && !imgFailed;
   const tileStyle = tileBg ? { backgroundColor: tileBg } : undefined;
-  const tileSurfaceClass = tileBg ? '' : 'bg-[var(--bg-tile)] dark:bg-[#F4F1EE]';
+  const tileSurfaceClass = tileBg ? '' : 'bg-white';
 
   const renderBottle = (imgClass: string, svgClass: string) =>
     showPhoto ? (
       <img
         src={product.photo}
         alt={product.name}
+        loading="lazy"
         referrerPolicy="no-referrer"
         decoding="async"
         onError={() => setImgFailed(true)}
         onLoad={(e) => {
-          if (e.currentTarget.naturalWidth === 0) setImgFailed(true);
+          if (e.currentTarget.naturalWidth === 0) {
+            setImgFailed(true);
+          } else {
+            setImgLoaded(true);
+          }
         }}
-        className={`${imgClass} mix-blend-multiply`}
+        className={`${imgClass} mix-blend-multiply transition-opacity duration-200 ${
+          imgLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
       />
     ) : (
       <BottleSvg product={product} color={color} className={svgClass} />
@@ -89,15 +98,11 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     return (
       <div
         style={tileStyle}
-        className={`relative flex items-center justify-center w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-[12px] p-[6px] overflow-hidden ${tileSurfaceClass}`}
+        className={`relative flex items-center justify-center w-24 h-28 sm:w-28 sm:h-32 flex-none rounded-[12px] p-[6px] overflow-hidden border border-[var(--border-hairline)] ${tileSurfaceClass}`}
       >
-        <div
-          className="absolute bottom-1.5 w-16 h-2.5 rounded-full bg-black/15 blur-[4px]"
-          aria-hidden="true"
-        />
         {renderBottle(
-          'relative z-10 max-h-full max-w-full object-contain',
-          'relative z-10 h-[92%] w-auto',
+          'relative z-10 max-h-[86%] max-w-full object-contain',
+          'relative z-10 h-[86%] w-auto',
         )}
       </div>
     );
@@ -107,13 +112,9 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     return (
       <div
         style={tileStyle}
-        className={`relative flex-none w-12 h-14 rounded-[12px] ${tileSurfaceClass} flex items-center justify-center p-[6px] overflow-hidden`}
+        className={`relative flex-none w-12 h-14 rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-[6px] overflow-hidden`}
       >
-        <div
-          className="absolute bottom-1 w-7 h-1.5 rounded-full bg-black/10 blur-[2px]"
-          aria-hidden="true"
-        />
-        {renderBottle('relative z-10 max-w-full max-h-full object-contain', 'relative z-10 w-7 h-10')}
+        {renderBottle('relative z-10 max-w-full max-h-[86%] object-contain', 'relative z-10 w-7 h-10')}
       </div>
     );
   }
@@ -122,14 +123,10 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     return (
       <div
         style={tileStyle}
-        className={`relative h-52 rounded-[12px] ${tileSurfaceClass} flex items-center justify-center p-5 overflow-hidden`}
+        className={`relative h-52 rounded-[16px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-5 overflow-hidden`}
       >
-        <div
-          className="absolute bottom-4 w-28 h-4 rounded-full bg-black/10 blur-[5px]"
-          aria-hidden="true"
-        />
         {renderBottle(
-          'relative z-10 max-h-full max-w-[70%] object-contain',
+          'relative z-10 max-h-[88%] max-w-[74%] object-contain',
           'relative z-10 h-[86%] w-auto',
         )}
       </div>
@@ -140,17 +137,13 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     return (
       <div
         style={tileStyle}
-        className={`relative w-full h-40 sm:h-44 rounded-[12px] ${tileSurfaceClass} flex items-center justify-center px-3 pt-5 pb-4 overflow-hidden ${
-          product.out ? 'opacity-55' : ''
+        className={`relative aspect-square w-full rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-3 overflow-hidden ${
+          product.out ? 'grayscale opacity-55' : ''
         }`}
       >
-        <div
-          className="absolute bottom-3 w-20 h-3 rounded-full bg-black/10 blur-[4px]"
-          aria-hidden="true"
-        />
         {renderBottle(
-          'relative z-10 max-h-full max-w-[74%] object-contain',
-          'relative z-10 w-16 h-28 flex-none',
+          'relative z-10 h-[86%] w-auto max-w-[82%] object-contain',
+          'relative z-10 h-[86%] w-auto flex-none',
         )}
       </div>
     );
@@ -160,16 +153,12 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   return (
     <div
       style={tileStyle}
-      className={`relative flex-none w-[88px] h-[100px] rounded-[12px] ${tileSurfaceClass} flex items-center justify-center p-2.5 overflow-hidden ${
-        product.out ? 'opacity-55' : ''
+      className={`relative flex-none w-[88px] h-[96px] rounded-[12px] ${tileSurfaceClass} border border-[var(--border-hairline)] flex items-center justify-center p-2 overflow-hidden ${
+        product.out ? 'grayscale opacity-55' : ''
       }`}
     >
-      <div
-        className="absolute bottom-2 w-12 h-2 rounded-full bg-black/10 blur-[3px]"
-        aria-hidden="true"
-      />
       {renderBottle(
-        'relative z-10 max-w-full max-h-full object-contain',
+        'relative z-10 max-w-full max-h-[86%] object-contain',
         'relative z-10 w-11 h-[74px] flex-none',
       )}
     </div>

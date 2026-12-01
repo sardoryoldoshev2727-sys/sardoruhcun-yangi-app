@@ -1,5 +1,51 @@
 import React from 'react';
 
+export const HomeSkeleton: React.FC = () => (
+  <div className="space-y-6" aria-busy="true">
+    {/* Stories circles */}
+    <div className="flex gap-3 overflow-hidden">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <div key={i} className="flex-none w-[76px] flex flex-col items-center gap-1.5">
+          <div className="w-[74px] h-[74px] rounded-full skeleton-shimmer" />
+          <div className="h-3 w-14 rounded-lg skeleton-shimmer" />
+        </div>
+      ))}
+    </div>
+
+    {/* Compact savings card */}
+    <div className="v4-card rounded-[16px] p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-[10px] skeleton-shimmer" />
+          <div className="space-y-1.5">
+            <div className="h-3 w-24 rounded-lg skeleton-shimmer" />
+            <div className="h-4 w-36 rounded-lg skeleton-shimmer" />
+          </div>
+        </div>
+        <div className="h-7 w-12 rounded-lg skeleton-shimmer" />
+      </div>
+      <div className="h-2 w-full rounded-full skeleton-shimmer" />
+    </div>
+
+    {/* 16:7 promo banner */}
+    <div className="w-full aspect-[16/7] rounded-[16px] skeleton-shimmer" />
+
+    {/* Quick order horizontal cards */}
+    <div className="space-y-3">
+      <div className="h-5 w-32 rounded-lg skeleton-shimmer" />
+      <div className="flex gap-3 overflow-hidden">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="w-36 flex-none v4-card rounded-[16px] p-3 space-y-2">
+            <div className="aspect-square w-full rounded-[12px] skeleton-shimmer" />
+            <div className="h-3.5 w-4/5 rounded-lg skeleton-shimmer" />
+            <div className="h-4 w-20 rounded-lg skeleton-shimmer" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
 export const CatalogSkeleton: React.FC<{ viewMode?: 'grid' | 'row' }> = ({ viewMode = 'grid' }) => {
   const count = viewMode === 'grid' ? 6 : 4;
   return (
@@ -15,13 +61,13 @@ export const CatalogSkeleton: React.FC<{ viewMode?: 'grid' | 'row' }> = ({ viewM
         viewMode === 'grid' ? (
           <div
             key={idx}
-            className="v4-card rounded-[16px] p-4 space-y-3"
+            className="v4-card rounded-[16px] p-3 space-y-2.5"
           >
-            <div className="h-36 sm:h-40 w-full rounded-[12px] skeleton-shimmer" />
-            <div className="space-y-2">
-              <div className="h-4 w-4/5 rounded-lg skeleton-shimmer" />
+            <div className="aspect-square w-full rounded-[12px] skeleton-shimmer" />
+            <div className="space-y-1.5">
+              <div className="h-3.5 w-4/5 rounded-lg skeleton-shimmer" />
               <div className="h-3 w-1/2 rounded-lg skeleton-shimmer" />
-              <div className="h-5 w-24 rounded-lg skeleton-shimmer mt-2" />
+              <div className="h-4 w-24 rounded-lg skeleton-shimmer mt-1.5" />
             </div>
           </div>
         ) : (
@@ -29,7 +75,7 @@ export const CatalogSkeleton: React.FC<{ viewMode?: 'grid' | 'row' }> = ({ viewM
             key={idx}
             className="v4-card rounded-[16px] p-4 flex gap-3"
           >
-            <div className="w-[88px] h-[100px] rounded-[12px] skeleton-shimmer flex-none" />
+            <div className="w-[88px] h-[96px] rounded-[12px] skeleton-shimmer flex-none" />
             <div className="flex-1 space-y-2.5">
               <div className="h-4 w-3/4 rounded-lg skeleton-shimmer" />
               <div className="h-3 w-1/2 rounded-lg skeleton-shimmer" />

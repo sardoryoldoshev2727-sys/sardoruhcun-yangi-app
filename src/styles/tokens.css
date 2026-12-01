@@ -42,8 +42,10 @@
   --skeleton-b: #F8F4F1;
 
   /* Geometry */
+  --radius-btn: 12px;
   --radius-card: 16px;
   --radius-moment: 20px;
+  --radius-sheet: 24px;
   --radius-pill: 999px;
 
   /* Motion */
@@ -107,9 +109,9 @@ html.dark {
   transform: scale(0.97);
 }
 
-/* Pill interactive feel */
+/* Interactive button feel (12px radius) */
 .v4-btn {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   transition:
     transform var(--dur-press) var(--ease-state),
     background-color var(--dur-state) var(--ease-state),
