@@ -216,9 +216,9 @@ export const AppShell: React.FC = () => {
   const mobileNavItems: { id: TabId; label: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }> }[] = [
     { id: 'home', label: t.navHome, icon: Home },
     { id: 'cat', label: t.navCatalog, icon: LayoutGrid },
-    { id: 'shelf', label: t.navShelf, icon: BookmarkCheck },
     { id: 'cart', label: t.navCart, icon: ShoppingCart },
     { id: 'ord', label: t.navOrders, icon: ClipboardList },
+    { id: 'shelf', label: t.navShelf, icon: BookmarkCheck },
   ];
 
   const desktopNavItems: {
@@ -914,6 +914,32 @@ export const AppShell: React.FC = () => {
                 const active = tab === id;
                 const badge = id === 'cart' ? cartCount : id === 'shelf' ? shelfNeedCount : 0;
                 const showDot = id === 'shelf' && shelfNeedsDot;
+                if (id === 'cart') {
+                  // Centre cart: bigger, raised, black circle on the white bar
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-label={label}
+                      onClick={() => goTab(id, null, { reset: true })}
+                      className="relative min-h-[56px] flex flex-col items-center justify-end gap-1 px-1 pb-1.5 text-[12px] font-bold text-[var(--text-primary)]"
+                    >
+                      <span
+                        className={`absolute -top-5 left-1/2 -translate-x-1/2 w-[58px] h-[58px] rounded-full flex items-center justify-center border-4 border-[var(--bg-card)] shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-transform duration-150 active:scale-95 ${
+                          active ? 'bg-[#171717] text-white ring-2 ring-[var(--anor)] dark:bg-white dark:text-[#171717]' : 'bg-[#171717] text-white dark:bg-white dark:text-[#171717]'
+                        }`}
+                      >
+                        <Icon className="w-[26px] h-[26px]" strokeWidth={2.1} />
+                        {badge > 0 && (
+                          <span className="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-[var(--anor)] text-white text-[11px] font-bold flex items-center justify-center border-2 border-[var(--bg-card)] tabular-nums">
+                            {badge}
+                          </span>
+                        )}
+                      </span>
+                      <span className={`leading-none ${active ? 'text-[var(--anor-text)]' : ''}`}>{label}</span>
+                    </button>
+                  );
+                }
                 return (
                   <button
                     key={id}

@@ -100,11 +100,11 @@ export const ProductBottomSheet: React.FC<ProductBottomSheetProps> = ({
           }
         }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] max-h-[90dvh] flex flex-col overflow-hidden border-t md:border border-[var(--border-hairline)] shadow-2xl"
+        className="w-full max-w-md bg-[var(--bg-card)] rounded-t-[24px] md:rounded-[24px] h-[94dvh] max-h-[94dvh] flex flex-col overflow-hidden border-t md:border border-[var(--border-hairline)] shadow-2xl"
       >
         {/* Scrollable body with full-width edge-to-edge white photo header */}
         <div className="flex-1 overflow-y-auto no-scrollbar pb-4">
-          <div className="relative w-full h-64 bg-white border-b border-[var(--border-hairline)] flex items-center justify-center px-6 pt-6 pb-4 overflow-hidden">
+          <div className="relative w-full h-[38dvh] min-h-[240px] bg-white border-b border-[var(--border-hairline)] flex items-center justify-center px-6 pt-6 pb-4 overflow-hidden">
             {/* Drag handle pill inside top edge */}
             <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#D4D4D8] md:hidden" />
 
@@ -118,7 +118,7 @@ export const ProductBottomSheet: React.FC<ProductBottomSheetProps> = ({
                 onLoad={(e) => {
                   if (e.currentTarget.naturalWidth === 0) setImgFailed(true);
                 }}
-                className={`max-h-[88%] max-w-[85%] object-contain ${
+                className={`h-full max-h-full max-w-[90%] object-contain scale-110 ${
                   product.out ? 'grayscale opacity-50' : ''
                 }`}
               />
