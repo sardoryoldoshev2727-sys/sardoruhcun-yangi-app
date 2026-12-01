@@ -806,7 +806,7 @@ export const MonthlyReportView: React.FC = () => {
           </span>
           {renderDeltaChip(report.spentDeltaPct)}
         </div>
-        <div className="text-[30px] sm:text-[32px] font-semibold leading-none tracking-tight text-[var(--text-primary)] whitespace-nowrap">
+        <div className="num-tall text-[36px] sm:text-[38px] leading-none text-[var(--text-primary)] whitespace-nowrap">
           <TweenSom value={report.totalSpent} />
         </div>
         <div className="text-xs text-[var(--text-muted)] tabular-nums">
@@ -1242,7 +1242,7 @@ export const FinanceView: React.FC = () => {
           <span className="text-xs text-[var(--text-muted)]">{t.noDebtLabel}</span>
         </div>
         <div className="v4-card p-4">
-          <strong className="block text-xl font-semibold text-[var(--anor-text)] tabular-nums whitespace-nowrap">
+          <strong className="num-tall block text-[24px] text-[var(--anor-text)] whitespace-nowrap">
             {formatSom(monthTotal)}
           </strong>
           <span className="text-xs text-[var(--text-muted)]">{t.monthPurchaseLabel}</span>

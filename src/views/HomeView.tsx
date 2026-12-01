@@ -339,7 +339,7 @@ export const HomeView: React.FC = () => {
                   setCat(chipKey);
                   goTab('cat');
                 }}
-                className="v4-press flex-none min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[13px] font-medium text-[var(--text-primary)] whitespace-nowrap hover:border-[var(--border-strong)] transition-colors"
+                className="v4-press flex-none min-h-[44px] min-w-[60px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[14px] font-semibold text-[var(--text-primary)] whitespace-nowrap hover:border-[var(--border-strong)] transition-colors"
               >
                 {getCategoryLabel(chipKey, lang)}
               </button>

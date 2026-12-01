@@ -286,7 +286,7 @@ export const CartView: React.FC = () => {
               <span className="text-[13px] font-medium text-[var(--text-muted)]">
                 {t.totalDueLabel}
               </span>
-              <span className="text-[28px] font-semibold leading-none tracking-tight text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+              <span className="num-tall text-[34px] leading-none text-[var(--text-primary)] whitespace-nowrap">
                 <TweenSom value={total} />
               </span>
             </div>

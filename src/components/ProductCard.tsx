@@ -236,7 +236,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           ) : (
             <div className="flex items-baseline gap-1.5 whitespace-nowrap overflow-hidden">
-              <div className="text-[16px] sm:text-[17px] font-semibold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
+              <div className="num-tall text-[20px] sm:text-[21px] text-[var(--text-primary)] leading-tight whitespace-nowrap">
                 {formatNumberThin(effectiveBox)}{' '}
                 <span className="text-[12px] font-normal text-[var(--text-muted)]">
                   so&apos;m
@@ -461,7 +461,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               </div>
             ) : (
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <div className="text-[16px] sm:text-lg font-semibold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
+                <div className="num-tall text-[20px] sm:text-[22px] text-[var(--text-primary)] leading-tight whitespace-nowrap">
                   {formatNumberThin(effectiveBox)}{' '}
                   <span className="text-xs font-normal text-[var(--text-muted)]">
                     so&apos;m

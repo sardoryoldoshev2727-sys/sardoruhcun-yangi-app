@@ -697,7 +697,7 @@ export const AppShell: React.FC = () => {
                 <Droplet className="w-[18px] h-[18px]" strokeWidth={1.5} />
                 <span>{session?.tierName || 'Kumush'}</span>
               </div>
-              <div className="text-xl font-semibold mt-1 text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+              <div className="num-tall text-[24px] mt-1 text-[var(--text-primary)] whitespace-nowrap">
                 {formatSom(monthTotal)}
               </div>
               <div className="text-xs text-[var(--text-muted)]">{t.monthPurchaseLabel}</div>
@@ -1130,7 +1130,7 @@ export const AppShell: React.FC = () => {
                   <span className="text-sm font-semibold text-[var(--text-primary)]">
                     {t.totalToPayShort}
                   </span>
-                  <strong className="text-xl font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+                  <strong className="num-tall text-[24px] text-[var(--text-primary)] whitespace-nowrap">
                     <TweenSom value={discountedTotal} />
                   </strong>
                 </div>

@@ -246,7 +246,7 @@ export const PromoView: React.FC = () => {
                             {formatSom(prod.box)}
                           </div>
                         )}
-                        <div className="text-[16px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-tight">
+                        <div className="num-tall text-[20px] text-[var(--text-primary)] whitespace-nowrap leading-tight">
                           {formatNumberThin(promoBox)}{' '}
                           <span className="text-xs font-normal text-[var(--text-muted)]">
                             so&apos;m

@@ -523,7 +523,7 @@ export const SheetsAndModals: React.FC = () => {
                   <span className="text-sm font-semibold text-[var(--text-primary)]">
                     {t.totalDueLabel}
                   </span>
-                  <span className="text-[24px] font-semibold text-[var(--anor-text)] tabular-nums whitespace-nowrap">
+                  <span className="num-tall text-[28px] text-[var(--anor-text)] whitespace-nowrap">
                     {formatSom(checkoutQuote.total)}
                   </span>
                 </div>

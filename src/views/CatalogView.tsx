@@ -335,7 +335,7 @@ export const CatalogView: React.FC = () => {
                 }}
                 type="button"
                 onClick={() => handleChipTap(chipKey)}
-                className={`flex-none min-h-[44px] px-3.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border inline-flex items-center gap-1.5 transition-colors duration-150 ${
+                className={`flex-none min-h-[44px] min-w-[60px] px-4 rounded-full text-[14px] font-semibold whitespace-nowrap border inline-flex items-center justify-center gap-1.5 transition-colors duration-150 ${
                   active
                     ? 'bg-[var(--anor)] text-white border-[var(--anor)]'
                     : 'bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-hairline)]'
@@ -398,7 +398,7 @@ export const CatalogView: React.FC = () => {
                       <div className="mt-1 text-[13px] font-medium text-[var(--text-primary)] truncate">
                         {shortName(getProductName(p, lang))} {p.vol}
                       </div>
-                      <div className="mt-0.5 text-[15px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
+                      <div className="mt-1 num-tall text-[21px] text-[var(--text-primary)] whitespace-nowrap">
                         {formatSom(eff)}
                       </div>
                     </div>

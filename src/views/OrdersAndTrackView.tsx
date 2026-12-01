@@ -340,7 +340,7 @@ export const OrdersView: React.FC = () => {
                     <span className="text-[13px] text-[var(--text-secondary)] tabular-nums">
                       {heroOrder.boxCount} {t.boxUnit}
                     </span>
-                    <div className="text-[28px] sm:text-[32px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-none">
+                    <div className="num-tall text-[34px] sm:text-[38px] text-[var(--text-primary)] whitespace-nowrap leading-none">
                       {formatSom(heroOrder.totalSum)}
                     </div>
                   </div>
@@ -535,7 +535,7 @@ export const OrdersView: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <div className="text-[17px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap leading-none">
+                    <div className="num-tall text-[21px] text-[var(--text-primary)] whitespace-nowrap leading-none">
                       {formatSom(o.totalSum)}
                     </div>
                   </div>
@@ -715,7 +715,7 @@ export const OrderDetailView: React.FC = () => {
             <span className="block text-xs font-normal text-[var(--text-muted)]">
               {t.totalDueLabel}
             </span>
-            <div className="text-[28px] sm:text-[32px] font-semibold leading-none tracking-tight text-[var(--anor-text)] whitespace-nowrap">
+            <div className="num-tall text-[34px] sm:text-[38px] leading-none text-[var(--anor-text)] whitespace-nowrap">
               <TweenSom value={order.totalSum} />
             </div>
           </div>
@@ -861,18 +861,17 @@ export const TrackView: React.FC = () => {
             A
           </span>
           <div className="flex-1 min-w-0">
-            <strong className="block font-medium text-base text-[var(--text-primary)]">Akmal</strong>
-            <small className="block text-xs text-[var(--text-muted)]">
+            <strong className="block font-semibold text-base text-[var(--text-primary)]">Akmal</strong>
+            <small className="block text-xs text-[var(--text-muted)] truncate">
               Isuzu 01 A 123 BC · {t.driverRouteLabel}
             </small>
           </div>
           <a
             href="tel:+998901234545"
             aria-label={t.driverCallLabel}
-            className="min-h-[44px] px-3.5 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] inline-flex items-center gap-1.5 text-xs font-medium flex-none"
+            className="w-11 h-11 rounded-full bg-[var(--success)] text-white inline-flex items-center justify-center flex-none"
           >
-            <Phone className="w-4 h-4" strokeWidth={1.5} />
-            <span>{t.driverCallLabel}</span>
+            <Phone className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -1034,7 +1033,7 @@ export const SuccessView: React.FC = () => {
               )}
               <div className="pt-2 border-t border-[var(--border-hairline)] space-y-1">
                 <span className="block text-xs text-[var(--text-muted)]">{t.totalToPayShort}</span>
-                <strong className="block text-[28px] font-semibold leading-none tracking-tight text-[var(--text-primary)]">
+                <strong className="num-tall block text-[34px] leading-none text-[var(--text-primary)]">
                   <TweenSom value={lastPlacedOrder.totalSum} />
                 </strong>
               </div>

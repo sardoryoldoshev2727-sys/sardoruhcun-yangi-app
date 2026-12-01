@@ -84,7 +84,7 @@ export const SavingsCard: React.FC<SavingsCardProps> = ({
         </div>
 
         <div className="flex items-center gap-1 flex-none">
-          <span className="text-[24px] font-semibold leading-none tracking-tight text-[var(--anor-text)] tabular-nums">
+          <span className="num-tall text-[34px] text-[var(--anor-text)]">
             {currentPct}%
           </span>
           {handleTap && variant === 'compact' && (
@@ -132,7 +132,7 @@ export const SavingsCard: React.FC<SavingsCardProps> = ({
                       : 'bg-[var(--bg-raised)] border-[var(--border-hairline)] text-[var(--text-muted)]'
                 }`}
               >
-                <div className="inline-flex items-center justify-center gap-1 text-[16px] font-semibold tabular-nums">
+                <div className="inline-flex items-center justify-center gap-1 num-tall text-[22px]">
                   {reached && <Check className="w-3.5 h-3.5 flex-none" strokeWidth={2.25} />}
                   <span>{pct}%</span>
                 </div>
