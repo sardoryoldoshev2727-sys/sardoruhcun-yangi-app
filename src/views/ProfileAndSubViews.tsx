@@ -386,8 +386,6 @@ export const ProfileView: React.FC = () => {
           </span>
         </button>
 
-        <AppLockRow />
-
         <button
           type="button"
           onClick={reopenIntroAndCoach}

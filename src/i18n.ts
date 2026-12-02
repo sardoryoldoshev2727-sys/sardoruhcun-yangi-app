@@ -777,7 +777,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     confirmAndSendOrder: 'Buyurtmani yuborish',
     devicePinRemembered: "PIN shu telefonda eslab qolingan — qayta so'ralmaydi",
     devicePinFirstTime: "PIN bir marta kiritiladi, keyin shu telefonda eslab qolinadi",
-    devicePinBigOrder: "2 mln so'mdan katta buyurtma — xavfsizlik uchun PIN so'raladi",
+    devicePinBigOrder: "Xavfsizlik uchun PIN so'raladi (30 daqiqada bir marta)",
     pinTitleOrder: 'PIN-kodni kiriting',
     pinTitleChange: 'Yangi PIN-kod',
     pinSubOrder: 'Buyurtmani tasdiqlash uchun',

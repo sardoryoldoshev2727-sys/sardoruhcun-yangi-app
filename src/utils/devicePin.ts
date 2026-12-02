@@ -1,10 +1,10 @@
 // PIN shu telefonda eslab qolinadi (Sardor qarori, 28.11):
 // bir marta to'g'ri PIN bilan buyurtma berilgach, keyingi buyurtmalarda PIN so'ralmaydi.
-// Qayta so'raladi: yangi telefon/brauzer, 30 kun o'tgach, 2 mln so'm va undan katta buyurtma,
+// Qayta so'raladi: 30 daqiqa o'tgach (Sardor 02.12), yangi telefon/brauzer yoki panel rad etsa.
 // yoki panel PIN'ni rad etsa (eslab qolingan PIN o'chiriladi).
 const KEY = 'lal-v4-device-pin';
-const TTL_MS = 30 * 24 * 60 * 60 * 1000;
-export const DEVICE_PIN_MAX_TOTAL = 2_000_000;
+const TTL_MS = 30 * 60 * 1000; // 30 daqiqa
+export const DEVICE_PIN_MAX_TOTAL = Number.POSITIVE_INFINITY; // summa chegarasi olib tashlandi — 30 daqiqa qoidasi yetarli
 
 export function getDevicePin(): string | null {
   try {
