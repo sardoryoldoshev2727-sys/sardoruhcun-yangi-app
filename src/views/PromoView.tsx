@@ -1,3 +1,4 @@
+import { isRealMode } from '../api';
 import React, { useState } from 'react';
 import { keyActivate } from '../utils/a11y';
 import { ART } from '../data/assets';
@@ -417,7 +418,7 @@ export const PromoView: React.FC = () => {
             {t.promoOperatorTitle}
           </strong>
           <span className="block text-[13px] text-[var(--text-muted)] mt-0.5 truncate">
-            {t.promoOperatorSub(shop?.operatorName || 'Madina')}
+            {isRealMode() ? (lang === 'ru' ? 'Оператор поможет с акциями и партиями' : 'Operator aksiya va partiyalar bo‘yicha yordam beradi') : t.promoOperatorSub(shop?.operatorName || 'Madina')}
           </span>
         </div>
         <ChevronRight className="w-[18px] h-[18px] text-[var(--text-muted)] flex-none" strokeWidth={1.5} />

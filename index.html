@@ -17,97 +17,123 @@
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+      /* Ochilish animatsiyasi (02.12): kuniga 1-marta to'liq (~1,9 s), keyin qisqa (~0,7 s); bosib o'tkazish mumkin */
       #v4-launch {
         position: fixed;
         inset: 0;
         z-index: 9999;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        background:
-          radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%),
-          linear-gradient(160deg, #9B111E 0%, #6E0B15 56%, #3A0A10 100%);
-        color: #FFFFFF;
-        font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
-        transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1);
-      }
-      #v4-launch.is-done {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .v4-launch-logo-wrap {
-        position: relative;
-        width: 88px;
-        height: 88px;
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.96);
-        padding: 10px;
-        display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        opacity: 0;
-        transform: scale(0.9);
-        animation: v4LogoScaleIn 380ms 180ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+        background:
+          radial-gradient(circle at 50% 42%, #C21A2B 0%, #9B111E 46%, #5E0912 100%);
+        color: #FFFFFF;
+        font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+        transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1), filter 300ms ease-out;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
       }
-      .v4-launch-logo-wrap::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(105deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 80%);
-        transform: translateX(-140%);
-        animation: v4LogoSweep 520ms 380ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+      #v4-launch.is-done { opacity: 0; filter: blur(6px); pointer-events: none; }
+      .v4l-stage { position: relative; width: 240px; height: 300px; }
+      .v4l-logo {
+        position: absolute; left: 50%; top: 50%;
+        width: 104px; height: 104px; margin: -52px 0 0 -52px;
+        border-radius: 28px; background: #FFFFFF; padding: 12px;
+        box-shadow: 0 18px 40px rgba(40, 0, 6, 0.35);
+        opacity: 0; transform: scale(0.2);
+        animation: v4lPop 560ms 80ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       }
-      .v4-launch-logo {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        position: relative;
-        z-index: 1;
+      .v4l-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .v4l-title {
+        position: absolute; left: 0; right: 0; top: calc(50% + 66px);
+        text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 0.02em;
+        opacity: 0; animation: v4lFadeUp 320ms 380ms ease-out forwards;
       }
-      .v4-launch-title {
-        font-size: 20px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.96);
-        opacity: 0;
-        animation: v4TitleFade 220ms 40ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+      .v4l-bottle {
+        position: absolute; left: 50%; top: 50%;
+        height: 210px; margin: -105px 0 0 22px;
+        filter: drop-shadow(0 16px 22px rgba(30, 0, 4, 0.45));
+        opacity: 0; transform-origin: 50% 90%;
+        display: none;
       }
-      @keyframes v4TitleFade {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
+      /* To'liq: logo chapga suriladi, butilka uchib kiradi */
+      .v4l-full .v4l-bottle { display: block; animation: v4lFly 680ms 620ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards, v4lLand 260ms 1300ms ease-out; }
+      .v4l-full .v4l-logo { animation: v4lPop 560ms 80ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards, v4lShift 520ms 640ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+      .v4l-full .v4l-title { animation: v4lFadeUp 320ms 380ms ease-out forwards, v4lTitleDown 520ms 640ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+      .v4l-skip {
+        position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom));
+        text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.6);
+        opacity: 0; animation: v4lFadeUp 300ms 700ms ease-out forwards;
       }
-      @keyframes v4LogoScaleIn {
-        from { opacity: 0; transform: scale(0.9); }
-        to { opacity: 1; transform: scale(1); }
+      .v4l-short .v4l-skip { display: none; }
+      @keyframes v4lPop {
+        0% { opacity: 0; transform: scale(0.2) rotate(-8deg); filter: blur(4px); }
+        55% { opacity: 1; transform: scale(1.12) rotate(2deg); filter: blur(0); }
+        78% { transform: scale(0.95) rotate(0deg); }
+        100% { opacity: 1; transform: scale(1); }
       }
-      @keyframes v4LogoSweep {
-        from { transform: translateX(-140%); }
-        to { transform: translateX(160%); }
+      @keyframes v4lShift { to { transform: translate(-58px, -6px) scale(0.86); } }
+      @keyframes v4lTitleDown { to { transform: translateY(84px); } }
+      @keyframes v4lFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes v4lFly {
+        0% { opacity: 0; transform: translate(150px, -260px) rotate(48deg) scale(0.45); filter: blur(6px) drop-shadow(0 16px 22px rgba(30,0,4,0.45)); }
+        60% { opacity: 1; filter: blur(1px) drop-shadow(0 16px 22px rgba(30,0,4,0.45)); }
+        100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); filter: blur(0) drop-shadow(0 16px 22px rgba(30,0,4,0.45)); }
+      }
+      @keyframes v4lLand {
+        0% { transform: scale(1, 1); }
+        40% { transform: scale(1.06, 0.92); }
+        100% { transform: scale(1, 1); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .v4-launch-logo-wrap,
-        .v4-launch-title {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
-        .v4-launch-logo-wrap::after {
-          animation: none;
-          display: none;
-        }
+        #v4-launch * { animation: none !important; }
+        .v4l-logo, .v4l-title { opacity: 1; transform: none; }
+        .v4l-bottle, .v4l-skip { display: none !important; }
       }
     </style>
   </head>
   <body>
     <div id="v4-launch" aria-hidden="true">
-      <div class="v4-launch-logo-wrap">
-        <img src="./img/logo.webp" alt="Lal Anaar" class="v4-launch-logo" />
+      <div class="v4l-stage">
+        <div class="v4l-logo"><img src="./img/logo.webp" alt="" /></div>
+        <img class="v4l-bottle" src="./img/splash-bottle.webp" alt="" />
+        <div class="v4l-title">Lal Anaar</div>
       </div>
-      <div class="v4-launch-title">Lal Anaar</div>
+      <div class="v4l-skip">Bosing — o'tkazib yuborish</div>
     </div>
+    <script>
+      (function () {
+        var el = document.getElementById('v4-launch');
+        if (!el) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var day = new Date().toDateString();
+        var full = false;
+        try {
+          full = localStorage.getItem('lal-v4-splash-day') !== day;
+          localStorage.setItem('lal-v4-splash-day', day);
+        } catch (e) { full = false; }
+        if (reduced) full = false;
+        el.className = full ? 'v4l-full' : 'v4l-short';
+        var tg = window.Telegram && window.Telegram.WebApp;
+        var timers = [];
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          timers.forEach(clearTimeout);
+          el.classList.add('is-done');
+          setTimeout(function () { el.remove(); }, 320);
+        }
+        if (full) {
+          timers.push(setTimeout(function () {
+            try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+          }, 1300));
+        }
+        timers.push(setTimeout(finish, reduced ? 250 : full ? 1900 : 750));
+        el.addEventListener('click', finish);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

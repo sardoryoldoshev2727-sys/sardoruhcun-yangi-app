@@ -29,7 +29,7 @@ import {
   Wallet,
   KeyRound,
 } from 'lucide-react';
-import { LOGO } from '../api';
+import { LOGO, isRealMode } from '../api';
 import { ProductCard } from '../components/ProductCard';
 import { ProductVisual } from '../components/ProductVisual';
 import { ProfitCalculatorCard } from '../components/ProfitCalculatorCard';
@@ -217,7 +217,7 @@ export const ProfileView: React.FC = () => {
           <div className="flex-1 min-w-0">
             <div className="font-medium text-sm text-[var(--text-primary)]">{t.osonChat}</div>
             <div className="text-xs text-[var(--text-muted)]">
-              {t.operatorOnline(shop?.operatorName || 'Madina')}
+              {isRealMode() ? (lang === 'ru' ? 'Напишите оператору' : 'Operatorga yozing') : t.operatorOnline(shop?.operatorName || 'Madina')}
             </div>
           </div>
           {unreadChat > 0 ? (

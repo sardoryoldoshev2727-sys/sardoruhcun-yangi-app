@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { keyActivate } from '../utils/a11y';
-import { Check, Heart, Minus, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Check, Heart, Minus, Plus, Trash2, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { getProductName } from '../i18n';
 import type { Product, ShelfItem } from '../types';
@@ -568,49 +568,11 @@ export const ShelfRowCard: React.FC<ShelfRowCardProps> = ({ item, product, editM
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${badgeTone}`}>
                   {statusLabel}
                 </span>
-                <button
-                  type="button"
-                  aria-label={`${t.shelfNormLabel} ${t.editLabel}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLocalNormEdit((v) => !v);
-                  }}
-                  className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
-                    showNormControls
-                      ? 'bg-[var(--anor-soft)] text-[var(--anor-text)]'
-                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {showNormControls ? (
-                    <Check className="w-4 h-4" strokeWidth={1.75} />
-                  ) : (
-                    <Pencil className="w-4 h-4" strokeWidth={1.5} />
-                  )}
-                </button>
               </div>
             </div>
 
-            <div className="text-[13px] text-[var(--text-secondary)] mt-1 tabular-nums flex items-center gap-1.5 flex-wrap">
-              <span>
-                {t.shelfNormLabel}: <strong className="font-semibold text-[var(--text-primary)]">{norm}</strong>
-              </span>
-              <span>·</span>
-              <span>
-                {t.shelfStockLabel}:{' '}
-                <strong className="font-semibold text-[var(--text-primary)]">{stock}</strong>
-                {loose > 0 && (
-                  <span className="text-[var(--text-muted)]">
-                    {' '}(+{loose} {t.pieceUnit})
-                  </span>
-                )}
-              </span>
-              <span>·</span>
-              <span>
-                {t.shelfNeedLabel}:{' '}
-                <strong className={`font-semibold ${need > 0 ? 'text-[var(--success)]' : 'text-[var(--text-muted)]'}`}>
-                  {need}
-                </strong>
-              </span>
+            <div className="text-[13px] text-[var(--text-secondary)] mt-1 tabular-nums">
+              {t.shelfLeftLine(stock, norm)}
             </div>
 
             <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden">
@@ -623,9 +585,6 @@ export const ShelfRowCard: React.FC<ShelfRowCardProps> = ({ item, product, editM
 
           <div className="flex items-center justify-between gap-2 mt-3 flex-wrap">
             <div>
-              <div className="text-[15px] font-semibold text-[var(--text-primary)] leading-tight tabular-nums whitespace-nowrap">
-                {formatSom(product.box)}
-              </div>
               {inCart && (
                 <div className="text-[12px] font-medium text-[var(--success)] tabular-nums mt-0.5">
                   {t.inCartQty(cart[id])}
@@ -699,13 +658,6 @@ export const ShelfRowCard: React.FC<ShelfRowCardProps> = ({ item, product, editM
                 <span className="text-[13px] font-medium text-[var(--text-secondary)]">
                   {t.shelfStockLabel}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setShowLooseStepper((v) => !v)}
-                  className="min-h-[44px] px-2.5 rounded-full text-xs font-medium text-[var(--anor-text)] hover:bg-[var(--anor-soft)] transition-colors tabular-nums"
-                >
-                  {loose > 0 ? `+${loose} ${t.pieceUnit}` : t.shelfLooseLabel}
-                </button>
               </div>
 
               <div className="inline-flex items-center h-11 rounded-full border border-[var(--border-strong)] bg-[var(--bg-raised)] px-1">

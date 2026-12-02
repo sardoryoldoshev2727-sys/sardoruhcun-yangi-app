@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Check, ClipboardCheck, Clock, PackagePlus, Plus } from 'lucide-react';
+import React from 'react';
+import { Check, ClipboardCheck, PackagePlus, Plus } from 'lucide-react';
 import { ShelfRowCard } from '../components/ProductCard';
 import { ShelfSkeleton } from '../components/Skeletons';
 import { EmptyState, ErrorState } from '../components/StateFeedback';
 import { PillButton } from '../components/V4Primitives';
 import { useStore } from '../context/StoreContext';
-import { getCutoffCountdown } from '../utils/catalog';
 
 export const ShelfView: React.FC = () => {
   const {
@@ -27,15 +26,6 @@ export const ShelfView: React.FC = () => {
     setSheet,
     t,
   } = useStore();
-
-  const [countdown, setCountdown] = useState(() => getCutoffCountdown());
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setCountdown(getCutoffCountdown());
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   if (loadError) {
     return (
@@ -60,7 +50,6 @@ export const ShelfView: React.FC = () => {
 
   let criticalCount = 0;
   let lowBucketCount = 0;
-  let okCount = 0;
   let totalNeedAll = 0;
 
   for (const [id] of shelf) {
@@ -72,18 +61,12 @@ export const ShelfView: React.FC = () => {
     const ratio = (stock + loose / blk) / norm;
     if (ratio < 0.3) criticalCount += 1;
     else if (ratio < 0.6) lowBucketCount += 1;
-    else okCount += 1;
     totalNeedAll += getShelfNeed(id);
   }
 
-  const totalItems = Math.max(1, shelf.length);
-  const criticalPct = Math.round((criticalCount / totalItems) * 100);
-  const lowPct = Math.round((lowBucketCount / totalItems) * 100);
-  const okPct = Math.max(0, 100 - criticalPct - lowPct);
-  const streakCount = countStreakDates.length;
-
   return (
     <div className="space-y-6">
+      <p className="text-[14px] leading-snug text-[var(--text-secondary)] px-1">{t.shelfIntro}</p>
       {/* Summary Hero Card — ONE green buy CTA, neutral outline Sanash */}
       <section className="v4-card rounded-[16px] p-4 space-y-4">
         <div className="flex items-start justify-between gap-3">
@@ -110,63 +93,6 @@ export const ShelfView: React.FC = () => {
             <span>{t.shelfCountBtn}</span>
           </PillButton>
         </div>
-
-        {/* Order cutoff with live countdown (was a separate card) */}
-        <div className="flex items-center justify-between gap-2 rounded-[12px] bg-[var(--bg-raised)] px-3 py-2">
-          <div className="flex items-center gap-1.5 min-w-0 text-[12.5px] font-medium text-[var(--text-secondary)]">
-            <Clock className="w-4 h-4 flex-none" strokeWidth={1.75} />
-            <span className="leading-snug">
-              {countdown.isBeforeCutoff ? t.cutoffShortPrefix : t.cutoffTomorrowShortPrefix}
-            </span>
-          </div>
-          <span className="text-[13px] font-bold text-[var(--text-primary)] tabular-nums whitespace-nowrap flex-none">
-            {countdown.hh}:{countdown.mm}:{countdown.ss}
-          </span>
-        </div>
-
-        {/* Segmented stock bar (red tugayapti / amber kam / green yetarli) */}
-        {shelf.length > 0 && (
-          <div className="space-y-2">
-            <div className="h-2.5 w-full rounded-full bg-[var(--bg-raised)] overflow-hidden flex gap-0.5 p-0.5">
-              {criticalCount > 0 && (
-                <div
-                  className="h-full rounded-full bg-[var(--error)] transition-[width] duration-200"
-                  style={{ width: `${Math.max(8, criticalPct)}%` }}
-                />
-              )}
-              {lowBucketCount > 0 && (
-                <div
-                  className="h-full rounded-full bg-[var(--warning)] transition-[width] duration-200"
-                  style={{ width: `${Math.max(8, lowPct)}%` }}
-                />
-              )}
-              {okCount > 0 && (
-                <div
-                  className="h-full rounded-full bg-[var(--success)] transition-[width] duration-200"
-                  style={{ width: `${Math.max(8, okPct)}%` }}
-                />
-              )}
-            </div>
-
-            <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-[13px] tabular-nums">
-              <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--error)]" />
-                <span>{t.shelfSegCritical}:</span>
-                <strong className="font-semibold text-[var(--text-primary)]">{criticalCount}</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--warning)]" />
-                <span>{t.shelfSegLow}:</span>
-                <strong className="font-semibold text-[var(--text-primary)]">{lowBucketCount}</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--success)]" />
-                <span>{t.shelfSegOk}:</span>
-                <strong className="font-semibold text-[var(--text-primary)]">{okCount}</strong>
-              </span>
-            </div>
-          </div>
-        )}
 
         {sortedShelf.length > 0 && (
           <PillButton
