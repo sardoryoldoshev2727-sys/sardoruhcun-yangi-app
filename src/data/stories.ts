@@ -1,4 +1,5 @@
 import { ART, PHOTOS } from './assets';
+import { tiersLine } from '../utils/catalog';
 
 export type StoryCtaAction = 'catalog' | 'promo' | 'orders' | `product:${number}`;
 
@@ -66,7 +67,7 @@ export const STORIES: Story[] = [
         type: 'image',
         src: ART.discount,
         durationMs: 5000,
-        caption: "Har bir buyurtma summasiga avtomatik chegirma: 500 mingdan 5%, 1 mlndan 7%, 2 mlndan 10%.",
+        get caption() { return `Har bir buyurtma summasiga avtomatik chegirma: ${tiersLine('uz')}.`; },
         cta: {
           label: "Aksiyani ko'rish",
           action: 'promo',

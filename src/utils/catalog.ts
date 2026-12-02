@@ -591,3 +591,22 @@ export function getCutoffCountdown(now = new Date()): {
 }
 
 
+
+
+/* Chegirma pog'onalari matni — TIERS dan (haqiqiy rejimda bot pog'onalari bilan almashtiriladi) */
+const tierAmt = (sum: number, lang: 'uz' | 'ru') =>
+  sum >= 1_000_000
+    ? `${+(sum / 1_000_000).toFixed(1)} ${lang === 'ru' ? 'млн' : 'mln'}`
+    : `${Math.round(sum / 1000)} ${lang === 'ru' ? 'тыс' : 'ming'}`;
+
+export const tiersLine = (lang: 'uz' | 'ru' = 'uz') =>
+  TIERS.map(([sum, pct]) =>
+    lang === 'ru' ? `от ${tierAmt(sum, lang)} — ${pct}%` : `${tierAmt(sum, lang)}dan ${pct}%`,
+  ).join(', ');
+
+export const topTierLine = (lang: 'uz' | 'ru' = 'uz') => {
+  const [sum, pct] = TIERS[TIERS.length - 1];
+  return lang === 'ru'
+    ? `Скидка до ${pct}% при заказе от ${tierAmt(sum, lang)}`
+    : `${tierAmt(sum, lang)} so‘mdan ${pct}% gacha chegirma`;
+};

@@ -630,7 +630,7 @@ export const AppShell: React.FC = () => {
 
   const overlayBottomOffset = showFloatingCartPill
     ? 'bottom-[calc(140px+env(safe-area-inset-bottom))] md:bottom-20'
-    : 'bottom-[calc(76px+env(safe-area-inset-bottom))] md:bottom-4';
+    : 'bottom-[calc(96px+env(safe-area-inset-bottom))] md:bottom-4';
 
   return (
     <MotionConfig reducedMotion="user">

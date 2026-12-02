@@ -104,10 +104,7 @@ export const CartView: React.FC = () => {
         {/* Left Column: Top bar + Savings + Ladder + Cart items + Add more */}
         <div className="space-y-4">
           {/* Clean top row: count + secondary Clear button */}
-          <div className="flex items-center justify-between gap-2 px-0.5">
-            <span className="text-[13px] font-medium text-[var(--text-secondary)] tabular-nums">
-              {t.productsCountLine(boxCount)}
-            </span>
+          <div className="flex items-center justify-end gap-2 px-0.5">
             <PillButton
               level="outline"
               size="sm"

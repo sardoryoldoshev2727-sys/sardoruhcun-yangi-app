@@ -441,7 +441,7 @@ export const OrdersView: React.FC = () => {
                       <div className="text-[13px] font-medium text-[var(--text-primary)] truncate">
                         {name} {product.vol}
                       </div>
-                      <div className="text-[15px] font-semibold text-[var(--text-primary)] tabular-nums whitespace-nowrap mt-0.5">
+                      <div className="num-tall text-[20px] text-[var(--text-primary)] whitespace-nowrap mt-1">
                         {formatSom(promoPrice)}
                       </div>
                     </div>

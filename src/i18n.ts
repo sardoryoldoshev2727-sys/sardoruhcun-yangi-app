@@ -1,4 +1,5 @@
 import type { CatalogSortMode, Lang, OrderStatus, Product } from './types';
+import { tiersLine, topTierLine } from './utils/catalog';
 
 export interface Translations {
   appName: string;
@@ -552,7 +553,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       {
         title: 'Summa bo‘yicha chegirma',
-        desc: '500 mingdan 5%, 1 mlndan 7%, 2 mlndan 10% chegirma har buyurtmada avtomatik ishlaydi',
+        get desc() { return `${tiersLine('uz')} chegirma har buyurtmada avtomatik ishlaydi`; },
       },
       {
         title: 'Ertaga 9–13 da yetkazamiz',
@@ -578,7 +579,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       {
         eyebrow: 'Hamkorlik darajasi',
-        title: '2 mln so‘mdan 10% gacha chegirma',
+        get title() { return topTierLine('uz'); },
         subtitle: 'Har bir buyurtmada avtomatik tejamkorlik',
         cta: 'Shartlarni ko‘rish',
         productId: 4,
@@ -1071,7 +1072,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       {
         title: 'Скидки от суммы заказа',
-        desc: 'От 500 тыс — 5%, от 1 млн — 7%, от 2 млн — 10% применяются автоматически',
+        get desc() { return `${tiersLine('ru')} применяются автоматически`; },
       },
       {
         title: 'Бесплатная доставка завтра 9–13',
@@ -1097,7 +1098,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       {
         eyebrow: 'Партнёрский уровень',
-        title: 'Скидка до 10% при заказе от 2 млн',
+        get title() { return topTierLine('ru'); },
         subtitle: 'Автоматическая экономия на каждом заказе',
         cta: 'Условия скидки',
         productId: 4,

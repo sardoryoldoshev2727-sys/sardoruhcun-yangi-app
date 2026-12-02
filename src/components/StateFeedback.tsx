@@ -63,14 +63,20 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
     </div>
     {(actionLabel || secondaryActionLabel) && (
       <div className="w-full max-w-xs flex flex-col gap-2 pt-1">
-        {actionLabel && onAction && (
-          <PillButton level="outline" size="md" fullWidth onClick={onAction}>
-            {actionLabel}
+        {/* The quick, ready-made action (e.g. "Kerakli 7 qutini savatga") leads in green */}
+        {secondaryActionLabel && onSecondaryAction && (
+          <PillButton level="buy" size="md" fullWidth onClick={onSecondaryAction}>
+            {secondaryActionLabel}
           </PillButton>
         )}
-        {secondaryActionLabel && onSecondaryAction && (
-          <PillButton level="outline" size="md" fullWidth onClick={onSecondaryAction}>
-            {secondaryActionLabel}
+        {actionLabel && onAction && (
+          <PillButton
+            level={secondaryActionLabel && onSecondaryAction ? 'outline' : 'buy'}
+            size="md"
+            fullWidth
+            onClick={onAction}
+          >
+            {actionLabel}
           </PillButton>
         )}
       </div>
