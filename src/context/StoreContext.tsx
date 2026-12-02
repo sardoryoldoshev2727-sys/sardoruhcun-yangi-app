@@ -132,14 +132,16 @@ interface PersistedState {
   largeText: boolean;
 }
 
+// Haqiqiy rejimda namuna savat/qoldiq bo'lmaydi — do'konchi o'zi qo'shadi
+const REAL = isRealMode();
 const DEFAULT_PERSISTED: PersistedState = {
-  cart: { 1: 3, 7: 2 },
+  cart: REAL ? {} : { 1: 3, 7: 2 },
   theme: '',
-  shelf: DEFAULT_SHELF_SEED,
+  shelf: REAL ? [] : DEFAULT_SHELF_SEED,
   shelfNorms: {},
-  shelfStocks: DEFAULT_SHELF_STOCKS,
-  shelfLoosePieces: DEFAULT_SHELF_LOOSE,
-  shelfPrevStocks: DEFAULT_SHELF_PREV_STOCKS,
+  shelfStocks: REAL ? {} : DEFAULT_SHELF_STOCKS,
+  shelfLoosePieces: REAL ? {} : DEFAULT_SHELF_LOOSE,
+  shelfPrevStocks: REAL ? {} : DEFAULT_SHELF_PREV_STOCKS,
   lastCountDate: null,
   countStreakDates: [],
   markupPct: 20,
@@ -175,15 +177,15 @@ function loadPersisted(): PersistedState {
       shelfStocks:
         parsed.shelfStocks && typeof parsed.shelfStocks === 'object'
           ? loadNumMap(parsed.shelfStocks, 0)
-          : DEFAULT_SHELF_STOCKS,
+          : DEFAULT_PERSISTED.shelfStocks,
       shelfLoosePieces:
         parsed.shelfLoosePieces && typeof parsed.shelfLoosePieces === 'object'
           ? loadNumMap(parsed.shelfLoosePieces, 0)
-          : DEFAULT_SHELF_LOOSE,
+          : DEFAULT_PERSISTED.shelfLoosePieces,
       shelfPrevStocks:
         parsed.shelfPrevStocks && typeof parsed.shelfPrevStocks === 'object'
           ? loadNumMap(parsed.shelfPrevStocks, 0)
-          : DEFAULT_SHELF_PREV_STOCKS,
+          : DEFAULT_PERSISTED.shelfPrevStocks,
       lastCountDate: typeof parsed.lastCountDate === 'string' ? parsed.lastCountDate : null,
       countStreakDates: Array.isArray(parsed.countStreakDates)
         ? parsed.countStreakDates.filter((d): d is string => typeof d === 'string').slice(-7)

@@ -232,7 +232,7 @@ const VerticalOrderTimeline: React.FC<{
                 </div>
                 {isActive && (
                   <div className="text-xs font-medium text-[var(--anor-text)] mt-0.5">
-                    {status === "Yo'lda" ? 'Akmal · ~22 daq' : '…'}
+                    {status === "Yo'lda" && !isRealMode() ? 'Akmal · ~22 daq' : '…'}
                   </div>
                 )}
               </div>
@@ -352,7 +352,7 @@ export const OrdersView: React.FC = () => {
                     lang={lang}
                   />
 
-                  {heroOrder.status === "Yo'lda" && (
+                  {heroOrder.status === "Yo'lda" && !isRealMode() && (
                     <div
                       onClick={(e) => e.stopPropagation()}
                       className="rounded-[12px] bg-[var(--bg-raised)] border border-[var(--border-hairline)] px-3 py-2 flex items-center justify-between gap-2 text-xs"
@@ -848,15 +848,16 @@ export const TrackView: React.FC = () => {
           </svg>
 
           <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)] mt-1.5">
-            <span>Zavod · Fayoztepa 7</span>
+            <span>{isRealMode() ? 'Zavod' : 'Zavod · Fayoztepa 7'}</span>
             <span className="text-[var(--anor-text)] inline-flex items-center gap-1">
               <MapPin className="w-4 h-4" strokeWidth={1.5} />
-              Alpomish 14
+              {isRealMode() ? 'Do‘koningiz' : 'Alpomish 14'}
             </span>
           </div>
         </div>
 
-        {/* Driver row */}
+        {/* Driver row (haqiqiy rejimda haydovchi ma'lumoti hali yo'q — ko'rsatilmaydi) */}
+        {!isRealMode() && (
         <div className="flex items-center gap-3 pt-1">
           <span className="w-11 h-11 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] font-semibold flex items-center justify-center flex-none">
             A
@@ -883,6 +884,7 @@ export const TrackView: React.FC = () => {
             <MessageCircle className="w-[18px] h-[18px] text-[var(--anor-text)]" strokeWidth={1.5} />
           </button>
         </div>
+        )}
       </div>
 
       {/* Vertical 5-Step Timeline */}

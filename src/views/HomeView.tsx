@@ -78,7 +78,30 @@ export const HomeView: React.FC = () => {
     [goTab, openPage, setSheet],
   );
 
-  const slides = t.heroSlides;
+  // Haqiqiy rejimda soxta aksiya slaydlari ko'rsatilmaydi: faqat haqiqiy chegirma pog'onalari + botdagi aksiyali tovar
+  const slides = useMemo(() => {
+    if (!isRealMode()) return t.heroSlides;
+    const tierSlide = t.heroSlides[t.heroSlides.length - 1];
+    const promo = products.find((p) => p.promoPct && !p.out);
+    const out = [] as typeof t.heroSlides;
+    if (promo) {
+      out.push({
+        ...tierSlide,
+        eyebrow: lang === 'ru' ? 'Акция' : 'Aksiya',
+        title: `${promo.name} ${promo.vol} — ${promo.promoPct}% ${lang === 'ru' ? 'скидка' : 'chegirma'}`,
+        subtitle: lang === 'ru' ? 'Цена уже со скидкой' : 'Narx chegirma bilan ko‘rsatilgan',
+        cta: lang === 'ru' ? 'Смотреть' : 'Ko‘rish',
+        productId: promo.id,
+        targetTab: 'cat',
+      });
+    }
+    out.push({ ...tierSlide, productId: products[0]?.id ?? 0 });
+    return out;
+  }, [t, products, lang]);
+  const stories = useMemo(
+    () => (isRealMode() ? STORIES.filter((st) => st.id !== 'weekly-offer' && st.id !== 'mango-bombacha') : STORIES),
+    [],
+  );
   const currentSlide = slides[slideIdx % slides.length] || slides[0];
   const heroProduct = productsById[currentSlide.productId] || productsById[1] || productsById[0];
 
@@ -216,7 +239,7 @@ export const HomeView: React.FC = () => {
 
       {/* b) Stories Row (64 px covers) */}
       <StoriesRow
-        stories={STORIES}
+        stories={stories}
         seenIds={seenStoryIds}
         onOpenStory={(story: Story, rect: DOMRect) => {
           setStoryOriginRect(rect);
@@ -293,7 +316,7 @@ export const HomeView: React.FC = () => {
                   className="flex-none h-full max-h-[120px] aspect-square rounded-[12px] overflow-hidden v4-press"
                 >
                   <img
-                    src={[ART.heroAnor, ART.heroOlxori, ART.discount][slideIdx % 3]}
+                    src={isRealMode() ? (slideIdx % slides.length === slides.length - 1 ? ART.discount : heroProduct.photo || ART.discount) : [ART.heroAnor, ART.heroOlxori, ART.discount][slideIdx % 3]}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
@@ -395,7 +418,7 @@ export const HomeView: React.FC = () => {
 
       {/* Full-Screen Story Viewer */}
       <StoryViewer
-        stories={STORIES}
+        stories={stories}
         seenIds={seenStoryIds}
         initialStoryId={activeStoryId}
         originRect={storyOriginRect}

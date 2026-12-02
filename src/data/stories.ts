@@ -86,7 +86,7 @@ export const STORIES: Story[] = [
         type: 'image',
         src: ART.shelf,
         durationMs: 5000,
-        caption: "1-qadam: Katalog yoki Javonimdan kerakli ichimlik qutilarini bir bosishda tanlang.",
+        caption: "1-qadam: Katalog yoki Qoldiq bo‘limidan kerakli ichimlik qutilarini bir bosishda tanlang.",
       },
       {
         id: 'how-2',
