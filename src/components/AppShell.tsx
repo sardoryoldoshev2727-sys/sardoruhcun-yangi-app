@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isRealMode } from '../api';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -373,14 +374,14 @@ export const AppShell: React.FC = () => {
         <>
           {headerBackBtn}
           <span className="w-9 h-9 rounded-full bg-[var(--anor-soft)] text-[var(--anor-text)] font-semibold text-sm flex items-center justify-center flex-none">
-            M
+            {isRealMode() ? 'O' : 'M'}
           </span>
           <div className="flex-1 min-w-0">
             <h1 className="text-[17px] font-semibold leading-tight text-[var(--text-primary)] truncate">
-              {shop?.operatorName || 'Madina'}
+              {isRealMode() ? 'Operator' : shop?.operatorName || 'Madina'}
             </h1>
             <small className="block text-xs text-[var(--success)] truncate">
-              {t.operatorOnline(shop?.operatorName || 'Madina')}
+              {(isRealMode() ? (lang === 'ru' ? 'Напишите оператору' : 'Operatorga yozing') : t.operatorOnline(shop?.operatorName || 'Madina'))}
             </small>
           </div>
           {desktopOnlyThemeToggleBtn}

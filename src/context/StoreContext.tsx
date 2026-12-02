@@ -21,6 +21,7 @@ import {
   placeOrder as apiPlaceOrder,
   sendChatToPanel,
   getPanelChat,
+  isRealMode,
   saveShelfPrice as apiSaveShelfPrice,
   submitRating as apiSubmitRating,
   type PlaceOrderPayload,
@@ -64,7 +65,8 @@ import {
   shortName,
 } from '../utils/catalog';
 
-const STORAGE_KEY = 'lal-v3';
+// Haqiqiy rejim (Telegram) demo holatidan alohida saqlanadi — demo savat/javon aralashmaydi
+const STORAGE_KEY = isRealMode() ? 'lal-v4-real' : 'lal-v3';
 const OFFLINE_QUEUE_KEY = 'lal-offline-queue-v1';
 const GUIDE_SEEN_KEY = 'lal-guide-seen-v1';
 
@@ -468,8 +470,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [checkoutLoading, setCheckoutLoading] = useState<boolean>(false);
   const [submittingOrder, setSubmittingOrder] = useState<boolean>(false);
 
-  const [chat, setChat] = useState<ChatMessage[]>(DEFAULT_CHAT_SEED);
-  const [notifs, setNotifs] = useState<NotificationItem[]>(DEFAULT_NOTIFS_SEED);
+  const [chat, setChat] = useState<ChatMessage[]>(isRealMode() ? [] : DEFAULT_CHAT_SEED);
+  const [notifs, setNotifs] = useState<NotificationItem[]>(isRealMode() ? [] : DEFAULT_NOTIFS_SEED);
 
   const [toast, setToast] = useState<ToastItem | null>(null);
   const [undoSnackbar, setUndoSnackbar] = useState<UndoSnackbarItem | null>(null);
@@ -501,7 +503,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const prevDiscountPctRef = useRef<number | null>(null);
   const userMutatedCartRef = useRef<boolean>(false);
   const promptedRatingIdsRef = useRef<Set<number>>(new Set());
-  const prevInChatCountRef = useRef<number>(DEFAULT_CHAT_SEED.filter((m) => m[0] === 'in').length);
+  const prevInChatCountRef = useRef<number>(isRealMode() ? 0 : DEFAULT_CHAT_SEED.filter((m) => m[0] === 'in').length);
   const mountTimeRef = useRef<number>(Date.now());
   const t = TRANSLATIONS[lang];
 
@@ -638,7 +640,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (lastLen >= 0 && lastIn > lastLen && pageRef.current !== 'chat') setUnreadChat((c) => c + (lastIn - lastLen));
         if (lastLen < 0) setUnreadChat(0);
         lastLen = lastIn;
-        setChat(res.messages.length ? res.messages : DEFAULT_CHAT_SEED);
+        setChat(res.messages.length || isRealMode() ? res.messages : DEFAULT_CHAT_SEED);
       } catch {
         /* tarmoq xatosi — keyingi safar */
       }
@@ -827,7 +829,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     ) {
       const latestIn = incomingMsgs[incomingMsgs.length - 1];
       if (latestIn) {
-        showOperatorBanner(shop?.operatorName || 'Madina', latestIn[1]);
+        showOperatorBanner(isRealMode() ? 'Operator' : shop?.operatorName || 'Madina', latestIn[1]);
       }
     }
     prevInChatCountRef.current = inCount;
@@ -1506,12 +1508,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setOrderSeg(0);
         setPage('success');
 
-        window.setTimeout(() => {
-          setNotifs((prev) => [
-            ['road', `#${created.id} tasdiqlandi`, 'Operator Madina tasdiqladi', 'Hozir', 1],
-            ...prev,
-          ]);
-        }, 4000);
+        if (!isRealMode()) {
+          // faqat demo: haqiqiy rejimda holat operatordan keladi, soxta xabar ko'rsatilmaydi
+          window.setTimeout(() => {
+            setNotifs((prev) => [
+              ['road', `#${created.id} tasdiqlandi`, 'Operator Madina tasdiqladi', 'Hozir', 1],
+              ...prev,
+            ]);
+          }, 4000);
+        }
       } catch (err) {
         if (err instanceof Error && err.message === 'OFFLINE') {
           const queue = loadOfflineQueue();

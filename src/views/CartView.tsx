@@ -7,6 +7,7 @@ import { PillButton, TweenSom } from '../components/V4Primitives';
 import { useStore } from '../context/StoreContext';
 import { getDayLabel, getSlotLabel } from '../i18n';
 import { DAYS, SLOTS, TIERS, computeCartEstimatedProfit, computeCartPromoBreakdown, formatSom, getLastDeliveredOrder } from '../utils/catalog';
+import { isRealMode } from '../api';
 
 export const CartView: React.FC = () => {
   const {
@@ -179,6 +180,13 @@ export const CartView: React.FC = () => {
               <span>{t.whenDeliverTitle}</span>
             </h2>
 
+            {isRealMode() && (
+              <p className="text-[14px] text-[var(--text-secondary)] leading-snug">
+                {lang === 'ru'
+                  ? 'Точное время доставки оператор согласует по телефону. Ниже — ваше пожелание.'
+                  : "Aniq yetkazish vaqtini operator qo'ng'iroq qilib kelishadi. Pastda — sizning istagingiz."}
+              </p>
+            )}
             <div className="grid grid-cols-3 bg-[var(--bg-raised)] rounded-[12px] p-1 gap-1">
               {DAYS.map((_, i) => (
                 <button

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { keyActivate } from '../utils/a11y';
+import { isRealMode } from '../api';
 import { ART } from '../data/assets';
 import { motion } from 'motion/react';
 import {
@@ -1045,20 +1046,27 @@ export const SuccessView: React.FC = () => {
             </>
           )}
           <div className="flex justify-between gap-2">
-            <span className="text-[var(--text-muted)]">{t.expectedDeliveryLabel}</span>
-            <strong className="font-medium text-[var(--text-primary)]">
+            <span className="text-[var(--text-muted)]">
+              {isRealMode() ? (lang === 'ru' ? 'Ваше пожелание' : 'Sizning istagingiz') : t.expectedDeliveryLabel}
+            </span>
+            <strong className="font-medium text-[var(--text-primary)] text-right">
               {getDayLabel(lastPlacedOrder?.deliveryDay ?? day, lang)},{' '}
               {getSlotLabel(lastPlacedOrder?.deliverySlot ?? slot, lang)}
+              {isRealMode() && (
+                <small className="block font-normal text-[12px] text-[var(--text-muted)]">
+                  {lang === 'ru' ? 'оператор подтвердит' : 'operator tasdiqlaydi'}
+                </small>
+              )}
             </strong>
           </div>
           <div className="flex justify-between gap-2 items-center">
             <span className="text-[var(--text-muted)]">{t.operatorPhoneLabel}</span>
             <a
-              href={`tel:${(shop?.operatorPhone || '+998901234567').replace(/\s+/g, '')}`}
+              href={shop?.operatorPhone ? `tel:${shop.operatorPhone.replace(/\s+/g, '')}` : undefined}
               className="font-medium text-[var(--anor-text)] tabular-nums inline-flex items-center gap-1 whitespace-nowrap"
             >
               <Phone className="w-4 h-4" strokeWidth={1.5} />
-              <span>{shop?.operatorPhone || '+998 90 123 45 67'}</span>
+              <span>{shop?.operatorPhone || (isRealMode() ? "Operator o'zi qo'ng'iroq qiladi" : '+998 90 123 45 67')}</span>
             </a>
           </div>
         </div>
